@@ -289,6 +289,108 @@
       overflow: hidden;
     }
 
+    /* 전체화면 순수 무대 모드 (상품 + 번호 + 추첨 시작만 표시) */
+    .fs-exit-corner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 80;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border-strong);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .fs-exit-corner:hover {
+      opacity: 0.92;
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    body.is-fullscreen .fs-exit-corner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    body.is-fullscreen .topbar,
+    body.is-fullscreen .stage-prize-meta,
+    body.is-fullscreen .stage-status-pill,
+    body.is-fullscreen .digit-label,
+    body.is-fullscreen .winner-action-bar,
+    body.is-fullscreen .stage-footer-hint,
+    body.is-fullscreen .toast-container {
+      display: none !important;
+    }
+
+    body.is-fullscreen .workspace {
+      max-width: 100%;
+      min-height: 100vh;
+      padding: 28px 48px;
+      justify-content: center;
+    }
+
+    body.is-fullscreen .stage-card {
+      min-height: calc(100vh - 56px);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      gap: 32px;
+      padding: 12px;
+    }
+
+    body.is-fullscreen .stage-header {
+      margin-bottom: 0;
+    }
+
+    body.is-fullscreen .stage-tier {
+      font-size: 1rem;
+      padding: 6px 18px;
+      margin-bottom: 12px;
+    }
+
+    body.is-fullscreen .stage-prize-title {
+      font-size: clamp(2.2rem, 4.6vw, 4rem);
+    }
+
+    body.is-fullscreen .display-stage {
+      flex: 0 1 auto;
+      width: auto;
+      min-width: min(860px, 88vw);
+      min-height: 0;
+      padding: 42px 58px;
+      margin-bottom: 0;
+      border-radius: 34px;
+    }
+
+    body.is-fullscreen .drum-row {
+      gap: clamp(20px, 3.2vw, 46px);
+    }
+
+    body.is-fullscreen .digit-tile {
+      min-width: clamp(135px, 21vw, 270px);
+      padding: 16px 22px;
+      border-radius: 30px;
+    }
+
+    body.is-fullscreen .digit-window {
+      font-size: clamp(6.8rem, 16.5vw, 13.5rem);
+    }
+
+    body.is-fullscreen .btn-primary {
+      font-size: 1.35rem;
+      padding: 18px 58px;
+      border-radius: 18px;
+    }
+
     /* 숨겨진 설정 드로어 */
     .drawer-backdrop {
       position: fixed;
@@ -1320,6 +1422,7 @@
 
   <canvas id="confettiCanvas"></canvas>
   <div class="toast-container" id="toastContainer"></div>
+  <button type="button" class="fs-exit-corner" onclick="toggleFullscreen()" title="전체화면 종료 (Esc / F)">✕ 전체화면 종료</button>
 
   <!-- 상단 툴바 -->
   <header class="topbar">
@@ -2125,13 +2228,29 @@
       btn.classList.toggle("active", next);
     }
 
+    function syncFullscreenState() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      document.body.classList.toggle("is-fullscreen", isFs);
+      if (isFs) {
+        toggleSettingsDrawer(false);
+      }
+    }
+
+    document.addEventListener("fullscreenchange", syncFullscreenState);
+    document.addEventListener("webkitfullscreenchange", syncFullscreenState);
+
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {
-          showToast("브라우저에서 전체화면이 차단되었습니다.", "danger");
-        });
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) {
+        const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        if (req) {
+          Promise.resolve(req.call(document.documentElement)).catch(() => {
+            showToast("브라우저에서 전체화면이 차단되었습니다.", "danger");
+          });
+        }
       } else {
-        document.exitFullscreen?.();
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        exit?.call(document);
       }
     }
 
