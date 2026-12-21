@@ -443,9 +443,50 @@
 
     .stage-header {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       position: relative;
       z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+
+    .stage-header.hidden-prize {
+      display: none;
+    }
+
+    .stage-header.blind-prize {
+      cursor: pointer;
+    }
+
+    .stage-header.blind-prize:hover .stage-prize-title {
+      color: var(--gold);
+    }
+
+    .seg-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--stage-bg);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-3 button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .seg-3 button.active {
+      background: var(--surface-elevated);
+      color: var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     }
 
     .stage-tier {
@@ -1294,6 +1335,9 @@
       <div class="stat-pill">남은 번호 <strong id="topRemaining">0</strong>개</div>
       <div class="stat-pill gold">당첨 <strong id="topWinners">0</strong>명</div>
 
+      <button class="icon-btn" id="prizeVisibilityBtn" onclick="togglePrizeVisibility()" title="상품 가리기/보기 (P)">
+        🎁 상품 가리기
+      </button>
       <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="사운드 켜기/끄기 (M)">
         🔊 사운드 ON
       </button>
@@ -1309,9 +1353,8 @@
   <!-- 메인 영역 (추첨 화면 전용) -->
   <main class="workspace">
     <section class="card stage-card">
-      <div class="prize-strip" id="prizeStrip"></div>
-
-      <div class="stage-header">
+      <!-- 현재 선택된 상품 1개만 표시 (가리기 가능) -->
+      <div class="stage-header" id="stageHeader" onclick="handleStageHeaderClick()">
         <div class="stage-tier" id="stageTier">FREE DRAW</div>
         <h2 class="stage-prize-title" id="stagePrizeName">자유 추첨 모드</h2>
         <div class="stage-prize-meta" id="stagePrizeMeta">경품을 선택하거나 바로 추첨을 시작하세요</div>
@@ -1320,19 +1363,8 @@
       <!-- 3자리 드럼 / 다중 카드 디스플레이 -->
       <div class="display-stage" id="displayStage"></div>
 
-      <!-- 하단 컨트롤 -->
+      <!-- 하단 컨트롤 (깔끔하게 메인 버튼만 표시) -->
       <div class="stage-controls">
-        <div class="stepper" title="한 번에 추첨할 인원 수">
-          <button type="button" onclick="adjustDrawCount(-1)" id="decCountBtn">−</button>
-          <span id="drawCountLabel">1명 추첨</span>
-          <button type="button" onclick="adjustDrawCount(1)" id="incCountBtn">+</button>
-        </div>
-
-        <div class="mode-switch" id="revealModeSwitch" title="1명 추첨 시 자릿수 공개 방식">
-          <button type="button" id="modeAutoBtn" onclick="setRevealMode('auto')">자동 순차</button>
-          <button type="button" id="modeManualBtn" onclick="setRevealMode('manual')">MC 1자리씩</button>
-        </div>
-
         <button class="btn btn-primary" id="drawBtn" onclick="handlePrimaryAction()">
           🎲 추첨 시작
         </button>
@@ -1343,6 +1375,7 @@
 
       <div class="stage-footer-hint">
         <span><span class="kbd">Space</span> 추첨 시작 / 1자리씩 확정</span>
+        <span><span class="kbd">P</span> 상품 가리기</span>
         <span><span class="kbd">S</span> 설정 열기</span>
         <span><span class="kbd">F</span> 전체화면</span>
         <span><span class="kbd">M</span> 음소거</span>
@@ -1420,15 +1453,34 @@
           </div>
         </div>
 
-        <p class="helper-text">
-          ※ 모든 번호는 <strong>3자리(001 ~ 999)</strong>로 표시되며, 추첨 시 숫자가 아래에서 위로 올라가며 한 자리씩 차례로 확정됩니다.
-        </p>
+        <div class="toggle-row" style="cursor:default;">
+          <div>
+            <span>1회 추첨 인원</span>
+            <small>기본 1명 (3자리 드럼 연출)</small>
+          </div>
+          <div class="stepper">
+            <button type="button" onclick="adjustDrawCount(-1)" id="decCountBtn">−</button>
+            <span id="drawCountLabel" style="min-width:60px;">1명</span>
+            <button type="button" onclick="adjustDrawCount(1)" id="incCountBtn">+</button>
+          </div>
+        </div>
 
         <button class="btn btn-soft" onclick="resetDrawnNumbersOnly()">🔄 이미 뽑힌 번호 다시 풀에 넣기</button>
       </div>
 
       <!-- TAB 2: 경품 관리 -->
       <div class="tab-pane" id="tab-prizes">
+        <div>
+          <div class="field-label">
+            <span>메인 화면 상품 표시</span>
+          </div>
+          <div class="seg-3">
+            <button type="button" id="prizeModeShowBtn" onclick="setPrizeDisplayMode('show')">1개만 표시</button>
+            <button type="button" id="prizeModeBlindBtn" onclick="setPrizeDisplayMode('blind')">시크릿 (???)</button>
+            <button type="button" id="prizeModeHideBtn" onclick="setPrizeDisplayMode('hide')">완전 가리기</button>
+          </div>
+        </div>
+
         <div>
           <div class="field-label">
             <span>경품 추가</span>
@@ -1492,6 +1544,14 @@
         </div>
 
         <div>
+          <div class="field-label"><span>자릿수 공개 방식 (1명 추첨)</span></div>
+          <div class="mode-switch" id="revealModeSwitch" style="width:100%; display:grid; grid-template-columns:1fr 1fr;">
+            <button type="button" id="modeAutoBtn" onclick="setRevealMode('auto')">자동 순차</button>
+            <button type="button" id="modeManualBtn" onclick="setRevealMode('manual')">MC 1자리씩 수동</button>
+          </div>
+        </div>
+
+        <div>
           <div class="field-label"><span>자릿수 공개 순서</span></div>
           <select class="input-select" id="revealOrderSelect" onchange="updateSettings()">
             <option value="ltr">백의 자리 → 십의 자리 → 일의 자리 (앞자리부터)</option>
@@ -1543,6 +1603,7 @@
       soundEnabled: true,
       confettiEnabled: true,
       excludeWinner: true,
+      prizeDisplayMode: "show", // "show" | "blind" | "hide"
       revealMode: "auto",   // "auto" | "manual"
       revealOrder: "ltr",   // "ltr" (백→십→일) | "rtl" (일→십→백)
       speed: "normal",      // "fast" | "normal" | "dramatic"
@@ -1879,28 +1940,23 @@
     }
 
     function renderPrizes() {
-      const strip = document.getElementById("prizeStrip");
       const listEl = document.getElementById("prizeList");
       const active = getActivePrize();
+      const mode = state.prizeDisplayMode || "show";
 
-      const freeChip = `
-        <button class="prize-chip ${!active ? "active" : ""}" onclick="selectPrize(null)">
-          자유 추첨
-        </button>
-      `;
-      const prizeChips = state.prizes.map(p => `
-        <button class="prize-chip ${p.id === state.activePrizeId ? "active" : ""} ${p.remaining <= 0 ? "depleted" : ""}" onclick="selectPrize('${p.id}')">
-          <span>${escapeHtml(p.tier ? p.tier + " · " : "")}${escapeHtml(p.name)}</span>
-          <span class="qty">${p.remaining}/${p.total}</span>
-        </button>
-      `).join("");
-      strip.innerHTML = prizeChips + freeChip;
-
+      const stageHeader = document.getElementById("stageHeader");
       const stageTier = document.getElementById("stageTier");
       const stageName = document.getElementById("stagePrizeName");
       const stageMeta = document.getElementById("stagePrizeMeta");
 
-      if (active) {
+      stageHeader.classList.toggle("hidden-prize", mode === "hide");
+      stageHeader.classList.toggle("blind-prize", mode === "blind");
+
+      if (mode === "blind") {
+        stageTier.textContent = "SECRET PRIZE";
+        stageName.textContent = "🔒 ??? (비공개 상품)";
+        stageMeta.textContent = "클릭하거나 P 키를 눌러 상품을 공개하세요";
+      } else if (active) {
         stageTier.textContent = active.tier || "PRIZE";
         stageName.textContent = active.name;
         stageMeta.textContent = active.remaining > 0
@@ -1911,6 +1967,24 @@
         stageName.textContent = "자유 추첨 모드";
         stageMeta.textContent = "경품 수량 제한 없이 자유롭게 번호를 추첨합니다";
       }
+
+      // 상단 토글 버튼 & 설정 탭 상태 동기화
+      const visBtn = document.getElementById("prizeVisibilityBtn");
+      if (visBtn) {
+        if (mode === "hide") {
+          visBtn.textContent = "🎁 상품 보기";
+          visBtn.classList.add("active");
+        } else if (mode === "blind") {
+          visBtn.textContent = "🔓 상품 공개";
+          visBtn.classList.add("active");
+        } else {
+          visBtn.textContent = "🎁 상품 가리기";
+          visBtn.classList.remove("active");
+        }
+      }
+      document.getElementById("prizeModeShowBtn")?.classList.toggle("active", mode === "show");
+      document.getElementById("prizeModeBlindBtn")?.classList.toggle("active", mode === "blind");
+      document.getElementById("prizeModeHideBtn")?.classList.toggle("active", mode === "hide");
 
       if (state.prizes.length === 0) {
         listEl.innerHTML = `<div class="empty-state">등록된 경품이 없습니다.<br>위에서 경품을 추가하거나 자유 추첨을 이용하세요.</div>`;
@@ -1932,13 +2006,36 @@
       }
     }
 
+    function setPrizeDisplayMode(mode) {
+      state.prizeDisplayMode = mode;
+      saveState();
+      renderPrizes();
+      const labels = {
+        show: "현재 선택된 상품 1개만 표시합니다.",
+        blind: "상품을 시크릿(???) 상태로 가렸습니다.",
+        hide: "메인 화면에서 상품 영역을 완전히 가렸습니다."
+      };
+      showToast(labels[mode] || "");
+    }
+
+    function togglePrizeVisibility() {
+      const next = state.prizeDisplayMode === "show" ? "hide" : "show";
+      setPrizeDisplayMode(next);
+    }
+
+    function handleStageHeaderClick() {
+      if (state.prizeDisplayMode === "blind") {
+        setPrizeDisplayMode("show");
+      }
+    }
+
     function renderDrawControls() {
       const active = getActivePrize();
       const maxAllowed = active && active.remaining > 0 ? Math.min(20, active.remaining) : 20;
       if (state.drawCount > maxAllowed) state.drawCount = Math.max(1, maxAllowed);
       if (state.drawCount < 1) state.drawCount = 1;
 
-      document.getElementById("drawCountLabel").textContent = `${state.drawCount}명 추첨`;
+      document.getElementById("drawCountLabel").textContent = `${state.drawCount}명`;
       document.getElementById("decCountBtn").disabled = isDrawing || state.drawCount <= 1;
       document.getElementById("incCountBtn").disabled = isDrawing || state.drawCount >= maxAllowed;
 
@@ -2771,6 +2868,9 @@
       if (e.key === "s" || e.key === "S") {
         e.preventDefault();
         toggleSettingsDrawer();
+      } else if (e.key === "p" || e.key === "P") {
+        e.preventDefault();
+        togglePrizeVisibility();
       } else if (e.key === "f" || e.key === "F") {
         e.preventDefault();
         toggleFullscreen();
