@@ -248,45 +248,19 @@
       outline: none;
     }
 
-    /* 메인 레이아웃 */
+    /* 메인 레이아웃 (메인 추첨 무대 중심) */
     .workspace {
       width: 100%;
-      max-width: 1420px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 12px 24px 28px;
+      padding: 10px 24px 28px;
       flex: 1;
-      display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(350px, 430px);
-      gap: 22px;
-      align-items: start;
-    }
-
-    body.stage-mode .workspace {
-      max-width: 100%;
-      grid-template-columns: 1fr;
-      padding: 12px 36px 36px;
-    }
-
-    body.stage-mode .admin-panel {
-      display: none;
-    }
-
-    body.stage-mode .stage-card {
-      min-height: calc(100vh - 110px);
-      justify-content: center;
-    }
-
-    body.stage-mode .digit-window {
-      font-size: clamp(5.5rem, 13vw, 10.5rem);
-    }
-
-    body.stage-mode .digit-tile {
-      min-width: clamp(110px, 16vw, 220px);
+      display: flex;
+      flex-direction: column;
     }
 
     @media (max-width: 980px) {
       .workspace {
-        grid-template-columns: 1fr;
         padding: 10px 14px 24px;
       }
       .topbar {
@@ -303,14 +277,97 @@
       box-shadow: var(--shadow);
     }
 
-    /* 좌측: 메인 추첨 무대 */
+    /* 메인 추첨 무대 */
     .stage-card {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 620px;
+      justify-content: center;
+      min-height: calc(100vh - 112px);
       position: relative;
       overflow: hidden;
+    }
+
+    /* 숨겨진 설정 드로어 */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .settings-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 94vw);
+      height: 100vh;
+      background: var(--surface-solid);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.45);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .settings-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .drawer-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-soft);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.16s ease;
+    }
+
+    .drawer-close-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .stage-card::before {
@@ -497,9 +554,9 @@
 
     .digit-tile {
       position: relative;
-      min-width: clamp(86px, 13vw, 156px);
-      padding: 10px 14px;
-      border-radius: 22px;
+      min-width: clamp(98px, 15vw, 195px);
+      padding: 12px 16px;
+      border-radius: 24px;
       background: linear-gradient(180deg, var(--drum-bg-top) 0%, var(--drum-bg-mid) 50%, var(--drum-bg-bot) 100%);
       border: 2px solid var(--border-strong);
       box-shadow:
@@ -561,7 +618,7 @@
     }
 
     .digit-window {
-      font-size: clamp(4.2rem, 9.5vw, 7.2rem);
+      font-size: clamp(4.8rem, 11.5vw, 9.2rem);
       font-weight: 900;
       font-variant-numeric: tabular-nums;
       height: 1.25em;
@@ -1237,28 +1294,20 @@
       <div class="stat-pill">남은 번호 <strong id="topRemaining">0</strong>개</div>
       <div class="stat-pill gold">당첨 <strong id="topWinners">0</strong>명</div>
 
-      <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" title="테마 변경">
-        <option value="midnight">미드나잇 골드</option>
-        <option value="gala">로열 갈라</option>
-        <option value="neon">네온 페스티벌</option>
-        <option value="ivory">아이보리 데이라이트</option>
-      </select>
-
       <button class="icon-btn" id="soundToggleBtn" onclick="toggleSound()" title="사운드 켜기/끄기 (M)">
         🔊 사운드 ON
-      </button>
-      <button class="icon-btn" id="stageModeBtn" onclick="toggleStageMode()" title="무대 모드 전환 (S)">
-        🎬 무대 모드
       </button>
       <button class="icon-btn" onclick="toggleFullscreen()" title="전체화면 전환 (F)">
         ⛶ 전체화면
       </button>
+      <button class="icon-btn" id="settingsDrawerBtn" onclick="toggleSettingsDrawer()" title="설정 열기/닫기 (S)">
+        ⚙️ 설정
+      </button>
     </div>
   </header>
 
-  <!-- 메인 영역 -->
+  <!-- 메인 영역 (추첨 화면 전용) -->
   <main class="workspace">
-    <!-- 좌측: 메인 3자리 추첨 무대 -->
     <section class="card stage-card">
       <div class="prize-strip" id="prizeStrip"></div>
 
@@ -1294,15 +1343,21 @@
 
       <div class="stage-footer-hint">
         <span><span class="kbd">Space</span> 추첨 시작 / 1자리씩 확정</span>
-        <span><span class="kbd">S</span> 무대 모드</span>
+        <span><span class="kbd">S</span> 설정 열기</span>
         <span><span class="kbd">F</span> 전체화면</span>
         <span><span class="kbd">M</span> 음소거</span>
-        <span>🔐 암호학적 난수(CSPRNG) 적용</span>
       </div>
     </section>
+  </main>
 
-    <!-- 우측: 관리 패널 -->
-    <aside class="card admin-panel">
+  <!-- 숨겨진 설정 페이지 (슬라이드 드로어) -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleSettingsDrawer(false)"></div>
+  <aside class="settings-drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>⚙️ 추첨 설정 및 관리</h2>
+      <button type="button" class="drawer-close-btn" onclick="toggleSettingsDrawer(false)" title="닫기 (Esc)">✕</button>
+    </div>
+    <div class="drawer-body">
       <div class="tabs">
         <button class="tab-btn active" data-tab="numbers" onclick="switchTab('numbers')">번호 설정</button>
         <button class="tab-btn" data-tab="prizes" onclick="switchTab('prizes')">경품</button>
@@ -1419,6 +1474,15 @@
       <!-- TAB 4: 설정 -->
       <div class="tab-pane" id="tab-settings">
         <div>
+          <div class="field-label"><span>화면 테마</span></div>
+          <select class="input-select" id="themeSelect" onchange="setTheme(this.value)">
+            <option value="midnight">미드나잇 골드</option>
+            <option value="gala">로열 갈라</option>
+            <option value="neon">네온 페스티벌</option>
+            <option value="ivory">아이보리 데이라이트</option>
+          </select>
+        </div>
+        <div>
           <div class="field-label"><span>행사 타이틀</span></div>
           <input type="text" id="eventTitleInput" placeholder="예: 2026 연말 럭키드로우" oninput="updateBranding()" />
         </div>
@@ -1465,8 +1529,8 @@
           <button class="btn btn-danger-soft" onclick="factoryReset()">전체 초기화</button>
         </div>
       </div>
-    </aside>
-  </main>
+    </div>
+  </aside>
 
   <script>
     const STORAGE_KEY = "lucky_draw_3digit_state_v2";
@@ -1953,11 +2017,15 @@
       showToast(state.soundEnabled ? "사운드가 켜졌습니다." : "사운드가 음소거되었습니다.");
     }
 
-    function toggleStageMode() {
-      const active = document.body.classList.toggle("stage-mode");
-      const btn = document.getElementById("stageModeBtn");
-      btn.classList.toggle("active", active);
-      btn.textContent = active ? "⚙️ 관리 패널 열기" : "🎬 무대 모드";
+    function toggleSettingsDrawer(force) {
+      const drawer = document.getElementById("settingsDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      const btn = document.getElementById("settingsDrawerBtn");
+      const next = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", next);
+      backdrop.classList.toggle("open", next);
+      drawer.setAttribute("aria-hidden", String(!next));
+      btn.classList.toggle("active", next);
     }
 
     function toggleFullscreen() {
@@ -2689,21 +2757,29 @@
 
     // 키보드 단축키
     window.addEventListener("keydown", (e) => {
+      const drawerOpen = document.getElementById("settingsDrawer").classList.contains("open");
+
+      if (e.key === "Escape" && drawerOpen) {
+        e.preventDefault();
+        toggleSettingsDrawer(false);
+        return;
+      }
+
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
-      if (e.code === "Space") {
+      if (e.key === "s" || e.key === "S") {
         e.preventDefault();
-        handlePrimaryAction();
-      } else if (e.key === "s" || e.key === "S") {
-        e.preventDefault();
-        toggleStageMode();
+        toggleSettingsDrawer();
       } else if (e.key === "f" || e.key === "F") {
         e.preventDefault();
         toggleFullscreen();
       } else if (e.key === "m" || e.key === "M") {
         e.preventDefault();
         toggleSound();
+      } else if (e.code === "Space" && !drawerOpen) {
+        e.preventDefault();
+        handlePrimaryAction();
       }
     });
 
