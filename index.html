@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUCKY DRAW PRO — 행사 럭키드로우 추첨기</title>
+  <title>LUCKY DRAW — 3자리 번호 추첨기</title>
   <style>
     :root {
       --bg-1: #0b1120;
       --bg-2: #172554;
-      --surface: rgba(15, 23, 42, 0.78);
+      --surface: rgba(15, 23, 42, 0.8);
       --surface-solid: #111c33;
-      --surface-elevated: rgba(30, 41, 59, 0.85);
+      --surface-elevated: rgba(30, 41, 59, 0.88);
       --border: rgba(148, 163, 184, 0.16);
       --border-strong: rgba(148, 163, 184, 0.3);
       --accent: #38bdf8;
-      --accent-2: #3b82f6;
+      --accent-2: #2563eb;
       --accent-glow: rgba(56, 189, 248, 0.35);
       --gold: #facc15;
       --gold-soft: rgba(250, 204, 21, 0.15);
-      --gold-glow: rgba(250, 204, 21, 0.45);
+      --gold-glow: rgba(250, 204, 21, 0.48);
       --text: #f8fafc;
       --text-soft: #cbd5e1;
       --muted: #94a3b8;
@@ -26,18 +26,21 @@
       --danger-bg: rgba(239, 68, 68, 0.14);
       --success: #34d399;
       --stage-bg: #070d19;
-      --input-bg: rgba(7, 13, 25, 0.85);
+      --drum-bg-top: #091224;
+      --drum-bg-mid: #132240;
+      --drum-bg-bot: #070e1c;
+      --input-bg: rgba(7, 13, 25, 0.88);
       --shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="gala"] {
       --bg-1: #0a0806;
       --bg-2: #2b1d0e;
-      --surface: rgba(22, 17, 13, 0.84);
+      --surface: rgba(22, 17, 13, 0.86);
       --surface-solid: #1a140f;
-      --surface-elevated: rgba(38, 29, 20, 0.9);
-      --border: rgba(245, 197, 66, 0.18);
-      --border-strong: rgba(245, 197, 66, 0.38);
+      --surface-elevated: rgba(38, 29, 20, 0.92);
+      --border: rgba(245, 197, 66, 0.2);
+      --border-strong: rgba(245, 197, 66, 0.4);
       --accent: #f59e0b;
       --accent-2: #d97706;
       --accent-glow: rgba(245, 158, 11, 0.35);
@@ -48,34 +51,40 @@
       --text-soft: #e7e5e4;
       --muted: #a8a29e;
       --stage-bg: #0d0906;
-      --input-bg: rgba(13, 9, 6, 0.85);
+      --drum-bg-top: #140d07;
+      --drum-bg-mid: #281b0e;
+      --drum-bg-bot: #100a05;
+      --input-bg: rgba(13, 9, 6, 0.88);
     }
 
     [data-theme="neon"] {
       --bg-1: #090514;
       --bg-2: #2e1065;
-      --surface: rgba(20, 12, 42, 0.8);
+      --surface: rgba(20, 12, 42, 0.82);
       --surface-solid: #160d2e;
-      --surface-elevated: rgba(39, 22, 74, 0.86);
+      --surface-elevated: rgba(39, 22, 74, 0.88);
       --border: rgba(192, 132, 252, 0.22);
       --border-strong: rgba(232, 121, 249, 0.42);
       --accent: #e879f9;
       --accent-2: #8b5cf6;
-      --accent-glow: rgba(232, 121, 249, 0.4);
+      --accent-glow: rgba(232, 121, 249, 0.42);
       --gold: #22d3ee;
       --gold-soft: rgba(34, 211, 238, 0.16);
-      --gold-glow: rgba(34, 211, 238, 0.5);
+      --gold-glow: rgba(34, 211, 238, 0.52);
       --text: #faf5ff;
       --text-soft: #e9d5ff;
       --muted: #a78bfa;
       --stage-bg: #070312;
-      --input-bg: rgba(10, 5, 24, 0.85);
+      --drum-bg-top: #110726;
+      --drum-bg-mid: #231048;
+      --drum-bg-bot: #0c041c;
+      --input-bg: rgba(10, 5, 24, 0.88);
     }
 
     [data-theme="ivory"] {
       --bg-1: #eef2f7;
       --bg-2: #dbeafe;
-      --surface: rgba(255, 255, 255, 0.88);
+      --surface: rgba(255, 255, 255, 0.9);
       --surface-solid: #ffffff;
       --surface-elevated: #f8fafc;
       --border: rgba(15, 23, 42, 0.1);
@@ -85,14 +94,17 @@
       --accent-glow: rgba(37, 99, 235, 0.25);
       --gold: #d97706;
       --gold-soft: rgba(217, 119, 6, 0.12);
-      --gold-glow: rgba(217, 119, 6, 0.32);
+      --gold-glow: rgba(217, 119, 6, 0.34);
       --text: #0f172a;
       --text-soft: #334155;
       --muted: #64748b;
       --danger: #dc2626;
       --danger-bg: rgba(220, 38, 38, 0.1);
       --success: #059669;
-      --stage-bg: #f8fafc;
+      --stage-bg: #f1f5f9;
+      --drum-bg-top: #e2e8f0;
+      --drum-bg-mid: #ffffff;
+      --drum-bg-bot: #e2e8f0;
       --input-bg: #ffffff;
       --shadow: 0 20px 44px rgba(15, 23, 42, 0.1);
     }
@@ -160,7 +172,6 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.2;
-      cursor: pointer;
     }
 
     .brand-text p {
@@ -245,10 +256,9 @@
       padding: 12px 24px 28px;
       flex: 1;
       display: grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(350px, 440px);
+      grid-template-columns: minmax(0, 1.55fr) minmax(350px, 430px);
       gap: 22px;
       align-items: start;
-      transition: all 0.3s ease;
     }
 
     body.stage-mode .workspace {
@@ -266,12 +276,12 @@
       justify-content: center;
     }
 
-    body.stage-mode .display-stage {
-      min-height: 360px;
+    body.stage-mode .digit-window {
+      font-size: clamp(5.5rem, 13vw, 10.5rem);
     }
 
-    body.stage-mode .single-winner-name {
-      font-size: clamp(3.4rem, 7.5vw, 6.2rem);
+    body.stage-mode .digit-tile {
+      min-width: clamp(110px, 16vw, 220px);
     }
 
     @media (max-width: 980px) {
@@ -309,11 +319,11 @@
       top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      width: 520px;
-      height: 220px;
+      width: 560px;
+      height: 240px;
       background: radial-gradient(circle, var(--accent-glow), transparent 70%);
       pointer-events: none;
-      opacity: 0.6;
+      opacity: 0.55;
     }
 
     .prize-strip {
@@ -323,7 +333,7 @@
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
       z-index: 2;
     }
@@ -376,7 +386,7 @@
 
     .stage-header {
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       position: relative;
       z-index: 2;
     }
@@ -390,7 +400,7 @@
       color: var(--gold);
       font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 8px;
       text-transform: uppercase;
     }
@@ -408,171 +418,216 @@
       color: var(--muted);
     }
 
-    /* 메인 디스플레이 박스 */
+    /* 메인 디스플레이 무대 */
     .display-stage {
       width: 100%;
       flex: 1;
-      min-height: 270px;
+      min-height: 300px;
       background: var(--stage-bg);
       border: 2px solid var(--border-strong);
-      border-radius: 22px;
-      padding: 28px 24px;
+      border-radius: 24px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 18px;
       position: relative;
       overflow: hidden;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       z-index: 2;
     }
 
     .display-stage.rolling {
       border-color: var(--accent);
-      box-shadow: 0 0 42px var(--accent-glow), inset 0 0 36px rgba(56, 189, 248, 0.1);
+      box-shadow: 0 0 42px var(--accent-glow), inset 0 0 36px rgba(56, 189, 248, 0.08);
     }
 
     .display-stage.winner {
       border-color: var(--gold);
-      box-shadow: 0 0 54px var(--gold-glow), inset 0 0 40px var(--gold-soft);
+      box-shadow: 0 0 58px var(--gold-glow), inset 0 0 44px var(--gold-soft);
     }
 
-    /* 진행률 바 */
-    .roll-progress-bar {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 4px;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--gold));
-      transition: width 0.08s linear;
-    }
-
-    /* 대기 화면 */
-    .idle-state {
-      text-align: center;
-    }
-
-    .idle-title {
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      font-weight: 900;
+    .stage-status-pill {
+      font-size: 0.9rem;
+      font-weight: 800;
       letter-spacing: 0.12em;
-      color: var(--text);
-      opacity: 0.9;
-    }
-
-    .idle-sub {
-      margin-top: 10px;
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
-    .kbd {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border-strong);
+      padding: 6px 16px;
+      border-radius: 999px;
       background: var(--surface-elevated);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-soft);
-      margin: 0 2px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      transition: all 0.25s ease;
     }
 
-    /* 슬롯 릴 (1인 추첨 롤링) */
-    .reel-container {
-      width: 100%;
+    .display-stage.rolling .stage-status-pill {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .display-stage.winner .stage-status-pill {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* 3자리 기계식 슬롯 드럼 */
+    .drum-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 2.2vw, 28px);
+      user-select: none;
+    }
+
+    .digit-column {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      user-select: none;
     }
 
-    .reel-ghost {
-      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+    .digit-label {
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
-      opacity: 0.35;
-      filter: blur(0.6px);
-      height: 1.5em;
+      letter-spacing: 0.04em;
+    }
+
+    .digit-tile {
+      position: relative;
+      min-width: clamp(86px, 13vw, 156px);
+      padding: 10px 14px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, var(--drum-bg-top) 0%, var(--drum-bg-mid) 50%, var(--drum-bg-bot) 100%);
+      border: 2px solid var(--border-strong);
+      box-shadow:
+        inset 0 12px 24px rgba(0, 0, 0, 0.35),
+        inset 0 -12px 24px rgba(0, 0, 0, 0.35),
+        0 14px 30px rgba(0, 0, 0, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+      overflow: hidden;
     }
 
-    .reel-center {
+    /* 상하 입체 음영 마스크 */
+    .digit-tile::before,
+    .digit-tile::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 22%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .digit-tile::before {
+      top: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.42), transparent);
+    }
+
+    .digit-tile::after {
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.42), transparent);
+    }
+
+    [data-theme="ivory"] .digit-tile::before {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.12), transparent);
+    }
+
+    [data-theme="ivory"] .digit-tile::after {
+      background: linear-gradient(0deg, rgba(15, 23, 42, 0.12), transparent);
+    }
+
+    .digit-tile.spinning {
+      border-color: var(--accent);
+      box-shadow: 0 0 28px var(--accent-glow), inset 0 10px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .digit-tile.locked {
+      border-color: var(--gold);
+      box-shadow: 0 0 34px var(--gold-glow), inset 0 0 24px var(--gold-soft);
+      animation: digitLockPop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.32);
+    }
+
+    .digit-tile.absent-tile {
+      opacity: 0.4;
+      border-color: var(--danger);
+      box-shadow: none;
+    }
+
+    .digit-window {
+      font-size: clamp(4.2rem, 9.5vw, 7.2rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      height: 1.25em;
       width: 100%;
-      max-width: 680px;
-      padding: 18px 24px;
-      border-radius: 16px;
-      background: rgba(56, 189, 248, 0.09);
-      border: 1px solid var(--accent);
-      text-align: center;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
     }
 
-    .reel-main-name {
-      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
-      font-weight: 900;
-      letter-spacing: 0.03em;
+    .digit-strip {
+      display: flex;
+      flex-direction: column;
+      will-change: transform;
+    }
+
+    .digit-cell {
+      height: 1.25em;
+      line-height: 1.25em;
+      text-align: center;
+      color: var(--text);
+      transition: color 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    .digit-tile.idle-tile .digit-cell {
+      opacity: 0.32;
+    }
+
+    .digit-tile.spinning .digit-cell {
       color: var(--accent);
-      line-height: 1.15;
-      word-break: keep-all;
     }
 
-    .reel-main-sub {
-      margin-top: 6px;
-      font-size: 1.05rem;
-      color: var(--text-soft);
-      min-height: 1.4em;
-    }
-
-    /* 단일 당첨자 연출 */
-    .single-winner-wrap {
-      text-align: center;
-      animation: winnerPop 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .winner-eyebrow {
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
+    .digit-tile.locked .digit-cell {
       color: var(--gold);
-      margin-bottom: 10px;
+      text-shadow: 0 6px 26px var(--gold-glow);
     }
 
-    .single-winner-name {
-      font-size: clamp(2.8rem, 6vw, 4.8rem);
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 8px 30px var(--gold-glow);
-      line-height: 1.12;
-      word-break: keep-all;
+    @keyframes digitLockPop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.07); }
+      100% { transform: scale(1); }
     }
 
-    .single-winner-sub {
-      margin-top: 10px;
-      font-size: clamp(1.05rem, 2vw, 1.45rem);
-      font-weight: 600;
-      color: var(--text-soft);
+    .drum-row.winner-pulse {
+      animation: wholeWinnerPulse 0.55s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes wholeWinnerPulse {
+      0% { transform: scale(0.96); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
     }
 
     /* 다중 당첨자 그리드 */
     .multi-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
     }
 
     .multi-card {
       background: var(--surface-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      padding: 16px 12px;
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px 12px;
       text-align: center;
-      position: relative;
       transition: all 0.2s ease;
     }
 
@@ -583,41 +638,36 @@
     .multi-card.won-card {
       border-color: var(--gold);
       background: linear-gradient(180deg, var(--gold-soft), var(--surface-elevated));
-      animation: winnerPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+      animation: digitLockPop 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
     }
 
     .multi-card.absent-card {
-      opacity: 0.45;
+      opacity: 0.42;
       border-color: var(--danger);
     }
 
-    .multi-card-name {
-      font-size: 1.45rem;
+    .multi-card-num {
+      font-size: 2.3rem;
       font-weight: 900;
-      color: var(--text);
-      word-break: keep-all;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
     }
 
-    .multi-card.won-card .multi-card-name {
+    .multi-card.won-card .multi-card-num {
       color: var(--gold);
-    }
-
-    .multi-card-sub {
-      margin-top: 4px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      min-height: 1.2em;
+      text-shadow: 0 4px 18px var(--gold-glow);
     }
 
     .multi-card-absent-btn {
       margin-top: 8px;
-      padding: 4px 9px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -627,10 +677,16 @@
       background: var(--danger-bg);
     }
 
-    @keyframes winnerPop {
-      0% { opacity: 0; transform: scale(0.75) translateY(12px); }
-      65% { opacity: 1; transform: scale(1.05) translateY(-2px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin: 0 2px;
     }
 
     /* 무대 하단 컨트롤 */
@@ -673,10 +729,37 @@
     .stepper span {
       min-width: 78px;
       text-align: center;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--text);
       font-variant-numeric: tabular-nums;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--stage-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-switch button.active {
+      background: var(--surface-elevated);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     }
 
     .btn {
@@ -702,9 +785,10 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
-      font-size: 1.15rem;
-      padding: 15px 44px;
+      font-size: 1.12rem;
+      padding: 15px 40px;
       box-shadow: 0 12px 28px var(--accent-glow);
+      min-width: 210px;
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -712,9 +796,9 @@
       filter: brightness(1.08);
     }
 
-    .btn-primary.skip-mode {
+    .btn-primary.lock-mode {
       background: linear-gradient(135deg, #f59e0b, #ea580c);
-      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.38);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.42);
     }
 
     .btn-soft {
@@ -756,7 +840,7 @@
     }
 
     .stage-footer-hint {
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 0.78rem;
       color: var(--muted);
       display: flex;
@@ -838,7 +922,6 @@
 
     input[type="text"],
     input[type="number"],
-    textarea,
     select.input-select {
       width: 100%;
       background: var(--input-bg);
@@ -846,20 +929,27 @@
       border-radius: 11px;
       color: var(--text);
       padding: 10px 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
       transition: border-color 0.16s ease;
     }
 
-    input:focus, textarea:focus, select.input-select:focus {
+    input:focus, select.input-select:focus {
       border-color: var(--accent);
     }
 
-    textarea {
-      height: 230px;
-      resize: vertical;
-      line-height: 1.55;
-      font-size: 0.88rem;
+    .range-inputs {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .range-inputs input {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
     .mini-toolbar {
@@ -885,31 +975,41 @@
       color: var(--text);
     }
 
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .summary-box {
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .summary-box small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-box strong {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .summary-box.accent strong { color: var(--accent); }
+    .summary-box.gold strong { color: var(--gold); }
+
     .helper-text {
       font-size: 0.78rem;
       color: var(--muted);
       line-height: 1.45;
-    }
-
-    /* 번호 자동 생성 패널 */
-    .range-box {
-      display: none;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--stage-bg);
-      border: 1px solid var(--border-strong);
-      gap: 8px;
-      flex-direction: column;
-    }
-
-    .range-box.open {
-      display: flex;
-    }
-
-    .range-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
     }
 
     /* 경품 관리 */
@@ -941,26 +1041,11 @@
       transition: all 0.16s ease;
     }
 
-    .prize-row:hover {
-      border-color: var(--accent);
-    }
+    .prize-row:hover { border-color: var(--accent); }
+    .prize-row.active { border-color: var(--gold); background: var(--gold-soft); }
 
-    .prize-row.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    .prize-row-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .prize-row-tier {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
-
+    .prize-row-info { min-width: 0; flex: 1; }
+    .prize-row-tier { font-size: 0.72rem; font-weight: 800; color: var(--gold); }
     .prize-row-name {
       font-size: 0.9rem;
       font-weight: 700;
@@ -1001,15 +1086,8 @@
       place-items: center;
     }
 
-    .icon-sm:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .icon-sm.del:hover {
-      border-color: var(--danger);
-      color: var(--danger);
-    }
+    .icon-sm:hover { border-color: var(--accent); color: var(--text); }
+    .icon-sm.del:hover { border-color: var(--danger); color: var(--danger); }
 
     /* 당첨 내역 */
     .history-list {
@@ -1033,44 +1111,24 @@
     }
 
     .history-item.absent {
-      opacity: 0.52;
+      opacity: 0.5;
       border-style: dashed;
     }
 
-    .history-item.absent .h-name {
+    .history-item.absent .h-num {
       text-decoration: line-through;
     }
 
-    .h-left {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .h-top {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .h-order {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--accent);
+    .h-left { min-width: 0; flex: 1; }
+    .h-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .h-order { font-size: 0.76rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .h-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
       font-variant-numeric: tabular-nums;
-    }
-
-    .h-name {
-      font-size: 0.94rem;
-      font-weight: 800;
       color: var(--text);
     }
-
-    .h-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
     .h-meta {
       margin-top: 3px;
       font-size: 0.76rem;
@@ -1079,16 +1137,8 @@
       gap: 8px;
       align-items: center;
     }
-
-    .h-time {
-      color: var(--muted);
-    }
-
-    .h-actions {
-      display: flex;
-      gap: 4px;
-      flex-shrink: 0;
-    }
+    .h-time { color: var(--muted); }
+    .h-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
     /* 설정 토글 */
     .toggle-row {
@@ -1103,20 +1153,8 @@
       cursor: pointer;
     }
 
-    .toggle-row span {
-      font-size: 0.87rem;
-      font-weight: 600;
-      color: var(--text-soft);
-    }
-
-    .toggle-row small {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 400;
-      margin-top: 2px;
-    }
-
+    .toggle-row span { font-size: 0.87rem; font-weight: 600; color: var(--text-soft); }
+    .toggle-row small { display: block; font-size: 0.75rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
     .toggle-row input[type="checkbox"] {
       width: 18px;
       height: 18px;
@@ -1134,7 +1172,7 @@
       border-radius: 12px;
     }
 
-    /* 토스트 알림 */
+    /* 토스트 */
     .toast-container {
       position: fixed;
       bottom: 24px;
@@ -1167,7 +1205,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 폭죽 캔버스 */
     #confettiCanvas {
       position: fixed;
       inset: 0;
@@ -1177,15 +1214,8 @@
       z-index: 999;
     }
 
-    /* 스크롤바 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-strong);
-      border-radius: 999px;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
   </style>
 </head>
 <body>
@@ -1198,13 +1228,13 @@
     <div class="brand">
       <div class="brand-icon">★</div>
       <div class="brand-text">
-        <h1 id="headerTitle" title="설정 탭에서 행사 제목을 수정할 수 있습니다">2026 LUCKY DRAW</h1>
-        <p id="headerSubtitle">행운의 주인공은 누구일까요?</p>
+        <h1 id="headerTitle">2026 LUCKY DRAW</h1>
+        <p id="headerSubtitle">행운의 3자리 번호를 추첨합니다</p>
       </div>
     </div>
 
     <div class="toolbar-actions">
-      <div class="stat-pill">남은 대상 <strong id="topRemaining">0</strong>명</div>
+      <div class="stat-pill">남은 번호 <strong id="topRemaining">0</strong>개</div>
       <div class="stat-pill gold">당첨 <strong id="topWinners">0</strong>명</div>
 
       <select class="theme-select" id="themeSelect" onchange="setTheme(this.value)" title="테마 변경">
@@ -1226,30 +1256,22 @@
     </div>
   </header>
 
-  <!-- 메인 작업 영역 -->
+  <!-- 메인 영역 -->
   <main class="workspace">
-    <!-- 좌측: 메인 추첨 무대 -->
+    <!-- 좌측: 메인 3자리 추첨 무대 -->
     <section class="card stage-card">
-      <!-- 경품 빠른 선택 바 -->
       <div class="prize-strip" id="prizeStrip"></div>
 
-      <!-- 현재 경품 표시 -->
       <div class="stage-header">
         <div class="stage-tier" id="stageTier">FREE DRAW</div>
-        <h2 class="stage-prize-title" id="stagePrizeName">경품 미지정 (자유 추첨)</h2>
+        <h2 class="stage-prize-title" id="stagePrizeName">자유 추첨 모드</h2>
         <div class="stage-prize-meta" id="stagePrizeMeta">경품을 선택하거나 바로 추첨을 시작하세요</div>
       </div>
 
-      <!-- 디스플레이 박스 -->
-      <div class="display-stage" id="displayStage">
-        <div class="idle-state">
-          <div class="idle-title">READY</div>
-          <div class="idle-sub"><span class="kbd">Space</span> 키 또는 아래 버튼을 눌러 추첨을 시작하세요</div>
-        </div>
-        <div class="roll-progress-bar" id="rollProgressBar"></div>
-      </div>
+      <!-- 3자리 드럼 / 다중 카드 디스플레이 -->
+      <div class="display-stage" id="displayStage"></div>
 
-      <!-- 메인 조작부 -->
+      <!-- 하단 컨트롤 -->
       <div class="stage-controls">
         <div class="stepper" title="한 번에 추첨할 인원 수">
           <button type="button" onclick="adjustDrawCount(-1)" id="decCountBtn">−</button>
@@ -1257,16 +1279,21 @@
           <button type="button" onclick="adjustDrawCount(1)" id="incCountBtn">+</button>
         </div>
 
-        <button class="btn btn-primary" id="drawBtn" onclick="handlePrimaryDrawBtn()">
+        <div class="mode-switch" id="revealModeSwitch" title="1명 추첨 시 자릿수 공개 방식">
+          <button type="button" id="modeAutoBtn" onclick="setRevealMode('auto')">자동 순차</button>
+          <button type="button" id="modeManualBtn" onclick="setRevealMode('manual')">MC 1자리씩</button>
+        </div>
+
+        <button class="btn btn-primary" id="drawBtn" onclick="handlePrimaryAction()">
           🎲 추첨 시작
         </button>
       </div>
 
-      <!-- 당첨 직후 빠른 액션 (부재중 재추첨 등) -->
+      <!-- 당첨 직후 빠른 액션 -->
       <div class="winner-action-bar" id="winnerActionBar"></div>
 
       <div class="stage-footer-hint">
-        <span><span class="kbd">Space</span> 추첨 시작 / 즉시 확정</span>
+        <span><span class="kbd">Space</span> 추첨 시작 / 1자리씩 확정</span>
         <span><span class="kbd">S</span> 무대 모드</span>
         <span><span class="kbd">F</span> 전체화면</span>
         <span><span class="kbd">M</span> 음소거</span>
@@ -1277,57 +1304,72 @@
     <!-- 우측: 관리 패널 -->
     <aside class="card admin-panel">
       <div class="tabs">
-        <button class="tab-btn active" data-tab="participants" onclick="switchTab('participants')">명단</button>
+        <button class="tab-btn active" data-tab="numbers" onclick="switchTab('numbers')">번호 설정</button>
         <button class="tab-btn" data-tab="prizes" onclick="switchTab('prizes')">경품</button>
-        <button class="tab-btn" data-tab="history" onclick="switchTab('history')">당첨자</button>
+        <button class="tab-btn" data-tab="history" onclick="switchTab('history')">당첨 번호</button>
         <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">설정</button>
       </div>
 
-      <!-- TAB 1: 참가자 명단 -->
-      <div class="tab-pane active" id="tab-participants">
+      <!-- TAB 1: 번호 설정 -->
+      <div class="tab-pane active" id="tab-numbers">
         <div>
           <div class="field-label">
-            <span>참가자 명단</span>
-            <span class="pill-mini" id="poolSummary">0명 대기</span>
-          </div>
-          <div class="mini-toolbar" style="margin-bottom: 8px;">
-            <button class="mini-btn" onclick="loadSampleParticipants()">샘플 명단</button>
-            <button class="mini-btn" onclick="toggleRangeGenerator()">번호 자동생성</button>
-            <button class="mini-btn" onclick="document.getElementById('fileImportInput').click()">CSV/TXT 불러오기</button>
-            <button class="mini-btn" onclick="deduplicateParticipants()">중복 제거</button>
-            <input type="file" id="fileImportInput" accept=".csv,.txt" style="display:none" onchange="importParticipantFile(event)" />
+            <span>추첨 번호 범위 (000 ~ 999)</span>
+            <span class="pill-mini" id="rangePreviewBadge">001 ~ 150</span>
           </div>
 
-          <!-- 번호 자동 생성기 -->
-          <div class="range-box" id="rangeBox">
-            <div class="helper-text" style="font-weight:700; color:var(--text-soft);">참가 번호 범위 자동 생성</div>
-            <div class="range-grid">
-              <input type="text" id="rangePrefix" placeholder="접두사 (예: NO.)" value="NO." />
-              <input type="number" id="rangeStart" placeholder="시작" value="1" min="0" />
-              <input type="number" id="rangeEnd" placeholder="끝" value="100" min="1" />
-            </div>
-            <div style="display:flex; gap:6px; justify-content:flex-end;">
-              <button class="mini-btn" onclick="toggleRangeGenerator(false)">닫기</button>
-              <button class="mini-btn" style="border-color:var(--accent); color:var(--accent);" onclick="generateNumberRange()">명단에 적용</button>
-            </div>
+          <div class="range-inputs">
+            <input type="number" id="rangeStartInput" min="0" max="999" value="1" oninput="applyNumberSettings()" />
+            <span style="color:var(--muted); font-weight:800;">~</span>
+            <input type="number" id="rangeEndInput" min="0" max="999" value="150" oninput="applyNumberSettings()" />
           </div>
 
-          <textarea
-            id="participantInput"
-            placeholder="홍길동, 마케팅팀&#10;김철수	개발팀&#10;이영희&#10;&#10;※ 엑셀에서 '이름 / 소속' 2열을 그대로 복사·붙여넣기 하셔도 자동 인식됩니다."
-            oninput="handleParticipantInput()"
-          ></textarea>
+          <div class="mini-toolbar" style="margin-top: 10px;">
+            <button class="mini-btn" onclick="applyQuickRange(1, 50)">001~050</button>
+            <button class="mini-btn" onclick="applyQuickRange(1, 100)">001~100</button>
+            <button class="mini-btn" onclick="applyQuickRange(1, 150)">001~150</button>
+            <button class="mini-btn" onclick="applyQuickRange(1, 200)">001~200</button>
+            <button class="mini-btn" onclick="applyQuickRange(1, 300)">001~300</button>
+            <button class="mini-btn" onclick="applyQuickRange(1, 500)">001~500</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <span>제외할 번호 (선택)</span>
+            <span class="pill-mini" id="excludedManualBadge">0개 제외</span>
+          </div>
+          <input
+            type="text"
+            id="excludeNumbersInput"
+            placeholder="예: 13, 44, 101-105 (쉼표 또는 범위 입력)"
+            oninput="applyNumberSettings()"
+          />
           <p class="helper-text" style="margin-top:6px;">
-            한 줄에 한 명씩 입력합니다. <strong>탭(엑셀 복사)</strong> 또는 <strong>쉼표(,)</strong>로 부서·사번 등 보조 정보를 함께 넣을 수 있습니다.
+            미배부 티켓이나 추첨에서 뺄 번호가 있으면 쉼표(<code>,</code>)나 범위(<code>101-105</code>)로 입력하세요.
           </p>
         </div>
 
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-soft" style="flex:1;" onclick="restoreBackupParticipants()" id="restoreBackupBtn">
-            원본 명단 복원
-          </button>
-          <button class="btn btn-danger-soft" onclick="clearParticipants()">명단 비우기</button>
+        <div class="summary-grid">
+          <div class="summary-box">
+            <small>전체 대상</small>
+            <strong id="statTotalPool">150</strong>
+          </div>
+          <div class="summary-box gold">
+            <small>추첨 완료</small>
+            <strong id="statDrawnPool">0</strong>
+          </div>
+          <div class="summary-box accent">
+            <small>남은 번호</small>
+            <strong id="statRemainPool">150</strong>
+          </div>
         </div>
+
+        <p class="helper-text">
+          ※ 모든 번호는 <strong>3자리(001 ~ 999)</strong>로 표시되며, 추첨 시 숫자가 아래에서 위로 올라가며 한 자리씩 차례로 확정됩니다.
+        </p>
+
+        <button class="btn btn-soft" onclick="resetDrawnNumbersOnly()">🔄 이미 뽑힌 번호 다시 풀에 넣기</button>
       </div>
 
       <!-- TAB 2: 경품 관리 -->
@@ -1354,10 +1396,10 @@
         </div>
       </div>
 
-      <!-- TAB 3: 당첨 내역 -->
+      <!-- TAB 3: 당첨 번호 -->
       <div class="tab-pane" id="tab-history">
         <div class="field-label">
-          <span>당첨자 기록</span>
+          <span>당첨 번호 기록</span>
           <span class="pill-mini" id="historyCountBadge">확정 0명</span>
         </div>
 
@@ -1368,10 +1410,10 @@
         <div class="history-list" id="historyList"></div>
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn btn-soft" onclick="copyWinners()">📋 내역 복사</button>
+          <button class="btn btn-soft" onclick="copyWinners()">📋 번호 복사</button>
           <button class="btn btn-soft" onclick="exportWinnersCSV()">📥 엑셀(CSV)</button>
         </div>
-        <button class="btn btn-danger-soft" onclick="resetHistory(true)">🔄 당첨 초기화 & 명단 복구</button>
+        <button class="btn btn-danger-soft" onclick="resetHistory()">🔄 당첨 내역 및 수량 초기화</button>
       </div>
 
       <!-- TAB 4: 설정 -->
@@ -1382,38 +1424,38 @@
         </div>
         <div>
           <div class="field-label"><span>서브 문구</span></div>
-          <input type="text" id="eventSubtitleInput" placeholder="예: 행운의 주인공은 누구일까요?" oninput="updateBranding()" />
+          <input type="text" id="eventSubtitleInput" placeholder="예: 행운의 3자리 번호를 추첨합니다" oninput="updateBranding()" />
         </div>
 
         <div>
-          <div class="field-label"><span>추첨 연출 속도</span></div>
-          <select class="input-select" id="durationSelect" onchange="updateSettings()">
-            <option value="1600">빠르게 (1.6초 — 다량 추첨 추천)</option>
-            <option value="3200">기본 긴장감 (3.2초)</option>
-            <option value="5000">극적인 연출 (5.0초 — 대상/1등 추천)</option>
+          <div class="field-label"><span>자릿수 공개 순서</span></div>
+          <select class="input-select" id="revealOrderSelect" onchange="updateSettings()">
+            <option value="ltr">백의 자리 → 십의 자리 → 일의 자리 (앞자리부터)</option>
+            <option value="rtl">일의 자리 → 십의 자리 → 백의 자리 (뒷자리부터)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="field-label"><span>자동 공개 속도</span></div>
+          <select class="input-select" id="speedSelect" onchange="updateSettings()">
+            <option value="fast">빠르게 (자리당 약 0.7초)</option>
+            <option value="normal">기본 긴장감 (자리당 약 1.2초)</option>
+            <option value="dramatic">극적인 연출 (자리당 약 1.8초 — 대상 추천)</option>
           </select>
         </div>
 
         <label class="toggle-row">
           <div>
-            <span>당첨자 자동 제외</span>
-            <small>이미 당첨된 참가자는 다음 추첨에서 제외합니다</small>
+            <span>당첨 번호 중복 제외</span>
+            <small>이미 뽑힌 번호는 다음 추첨에서 자동으로 제외합니다</small>
           </div>
           <input type="checkbox" id="excludeWinnerCheck" onchange="updateSettings()" />
         </label>
 
         <label class="toggle-row">
           <div>
-            <span>개인정보 마스킹 표시</span>
-            <small>이름 가운데 글자(홍*동) 및 연락처를 가려 표시합니다</small>
-          </div>
-          <input type="checkbox" id="maskNameCheck" onchange="updateSettings()" />
-        </label>
-
-        <label class="toggle-row">
-          <div>
             <span>당첨 폭죽 애니메이션</span>
-            <small>당첨 확정 시 화면 전체에 폭죽 효과를 재생합니다</small>
+            <small>마지막 자리가 확정되면 화면 전체에 폭죽을 재생합니다</small>
           </div>
           <input type="checkbox" id="confettiCheck" onchange="updateSettings()" />
         </label>
@@ -1427,39 +1469,44 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "lucky_draw_pro_state_v1";
+    const STORAGE_KEY = "lucky_draw_3digit_state_v2";
+    const DIGIT_LABELS = ["백의 자리", "십의 자리", "일의 자리"];
 
-    // 기본 상태
     const DEFAULT_STATE = {
       eventTitle: "2026 LUCKY DRAW",
-      eventSubtitle: "행운의 주인공은 누구일까요?",
+      eventSubtitle: "행운의 3자리 번호를 추첨합니다",
       theme: "midnight",
       soundEnabled: true,
       confettiEnabled: true,
       excludeWinner: true,
-      maskName: false,
-      drawDuration: 3200,
+      revealMode: "auto",   // "auto" | "manual"
+      revealOrder: "ltr",   // "ltr" (백→십→일) | "rtl" (일→십→백)
+      speed: "normal",      // "fast" | "normal" | "dramatic"
+      rangeStart: 1,
+      rangeEnd: 150,
+      excludeNumbersText: "",
       drawCount: 1,
-      rawParticipantsText: "",
-      backupParticipantsText: "",
       prizes: [
         { id: "p1", tier: "대상", name: "에어팟 프로 2세대", total: 1, remaining: 1 },
         { id: "p2", tier: "1등", name: "신세계 상품권 10만원", total: 2, remaining: 2 },
         { id: "p3", tier: "2등", name: "스타벅스 기프티콘 3만원", total: 5, remaining: 5 }
       ],
       activePrizeId: "p3",
-      winners: []
+      winners: [] // { id, order, number, prizeId, prizeLabel, timeStr, status: 'confirmed'|'absent' }
     };
 
     let state = loadState();
     let isDrawing = false;
-    let rollTimer = null;
-    let skipRequested = false;
+    let currentDisplayMode = "idle"; // "idle" | "rolling" | "winner"
     let lastBatchWinnerIds = [];
-    let currentDisplayMode = "idle"; // idle | rolling | winner
 
-    // Web Audio 엔진 (외부 파일 없이 동작)
+    // 3자리 기계식 드럼 런타임 상태
+    let drumSession = null;
+    let multiSession = null;
+
+    // Web Audio 엔진
     let audioCtx = null;
+    let lastTickSoundAt = 0;
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -1472,24 +1519,51 @@
       return audioCtx;
     }
 
-    function playTickSound(progress) {
+    function playReelTick(pitchBoost = 0) {
       if (!state.soundEnabled) return;
+      const nowMs = performance.now();
+      if (nowMs - lastTickSoundAt < 45) return;
+      lastTickSoundAt = nowMs;
+
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "triangle";
-      // 갈수록 피치가 살짝 올라가며 긴장감 조성
-      const freq = 340 + progress * 420;
+      const freq = 320 + pitchBoost * 180;
       osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.045);
-      gain.gain.setValueAtTime(0.11, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.65, now + 0.032);
+      gain.gain.setValueAtTime(0.085, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.06);
+      osc.stop(now + 0.042);
+    }
+
+    function playDigitLockSound(stepIndex) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      // 1단계: C5, 2단계: E5, 3단계는 팡파레로 처리
+      const freqs = [523.25, 659.25, 783.99];
+      const base = freqs[Math.min(stepIndex, freqs.length - 1)];
+
+      [base, base * 1.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = i === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(i === 0 ? 0.2 : 0.09, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.36);
+      });
     }
 
     function playFanfareSound() {
@@ -1497,14 +1571,13 @@
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
-      // 경쾌한 팡파레 코드 (C5 -> E5 -> G5 -> C6)
       const notes = [
-        { freq: 523.25, start: 0.0, dur: 0.16, vol: 0.16 },
-        { freq: 659.25, start: 0.1, dur: 0.16, vol: 0.16 },
-        { freq: 783.99, start: 0.2, dur: 0.18, vol: 0.18 },
-        { freq: 1046.5, start: 0.32, dur: 0.65, vol: 0.2 },
-        { freq: 523.25, start: 0.32, dur: 0.65, vol: 0.12 },
-        { freq: 783.99, start: 0.32, dur: 0.65, vol: 0.12 }
+        { freq: 523.25, start: 0.0, dur: 0.15, vol: 0.16 },
+        { freq: 659.25, start: 0.09, dur: 0.15, vol: 0.16 },
+        { freq: 783.99, start: 0.18, dur: 0.18, vol: 0.18 },
+        { freq: 1046.5, start: 0.28, dur: 0.7, vol: 0.22 },
+        { freq: 523.25, start: 0.28, dur: 0.7, vol: 0.12 },
+        { freq: 783.99, start: 0.28, dur: 0.7, vol: 0.12 }
       ];
       for (const n of notes) {
         const osc = ctx.createOscillator();
@@ -1529,7 +1602,11 @@
       showToast("팡파레 사운드를 재생했습니다.", "gold");
     }
 
-    // 암호학적 난수 유틸 (편향 없는 균등 분포)
+    // 유틸리티
+    function pad3(n) {
+      return String(Math.max(0, Math.min(999, Number(n) || 0))).padStart(3, "0");
+    }
+
     function secureRandomInt(max) {
       if (max <= 1) return 0;
       const cryptoObj = window.crypto || window.msCrypto;
@@ -1559,31 +1636,11 @@
         .replace(/'/g, "&#39;");
     }
 
-    // 개인정보 마스킹
-    function formatDisplayName(name) {
-      if (!state.maskName || !name) return name;
-      // 전화번호 패턴 마스킹
-      const phoneMasked = name.replace(/(\d{2,3})[-.\s]?(\d{3,4})[-.\s]?(\d{4})/g, "$1-****-$3");
-      if (phoneMasked !== name) return phoneMasked;
-      const chars = Array.from(name.trim());
-      if (chars.length <= 1) return chars.join("");
-      if (chars.length === 2) return chars[0] + "*";
-      if (chars.length === 3) return chars[0] + "*" + chars[2];
-      return chars[0] + "*".repeat(chars.length - 2) + chars[chars.length - 1];
-    }
-
-    function formatDisplaySub(sub) {
-      if (!state.maskName || !sub) return sub;
-      return sub.replace(/(\d{2,3})[-.\s]?(\d{3,4})[-.\s]?(\d{4})/g, "$1-****-$3");
-    }
-
-    // 상태 저장 / 로드
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return { ...structuredClone(DEFAULT_STATE), ...parsed };
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
       } catch {
         return structuredClone(DEFAULT_STATE);
       }
@@ -1592,50 +1649,129 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // storage quota fallback
-      }
+      } catch {}
     }
 
-    // 명단 파싱 (이름 / 탭 또는 쉼표 뒤 소속·번호)
-    function parseParticipants(rawText) {
-      const lines = (rawText || "").split(/\r?\n/);
-      const list = [];
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) continue;
-        let name = line;
-        let sub = "";
-        if (line.includes("\t")) {
-          const parts = line.split("\t").map(s => s.trim()).filter(Boolean);
-          name = parts[0] || "";
-          sub = parts.slice(1).join(" · ");
-        } else if (line.includes(",")) {
-          const parts = line.split(",").map(s => s.trim()).filter(Boolean);
-          name = parts[0] || "";
-          sub = parts.slice(1).join(" · ");
-        }
-        if (name) {
-          list.push({ raw: line, name, sub });
+    // 제외 번호 파싱 ("13, 44, 101-105")
+    function parseExcludedSet(text) {
+      const set = new Set();
+      const tokens = String(text || "").split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
+      for (const token of tokens) {
+        const rangeMatch = token.match(/^(\d{1,3})\s*-\s*(\d{1,3})$/);
+        if (rangeMatch) {
+          const a = parseInt(rangeMatch[1], 10);
+          const b = parseInt(rangeMatch[2], 10);
+          const lo = Math.max(0, Math.min(a, b));
+          const hi = Math.min(999, Math.max(a, b));
+          for (let n = lo; n <= hi; n++) set.add(n);
+        } else if (/^\d{1,3}$/.test(token)) {
+          const n = parseInt(token, 10);
+          if (n >= 0 && n <= 999) set.add(n);
         }
       }
-      return list;
+      return set;
+    }
+
+    // 번호 풀 계산
+    function getNumberPoolStats() {
+      const start = Math.max(0, Math.min(999, parseInt(state.rangeStart, 10) || 0));
+      const end = Math.max(0, Math.min(999, parseInt(state.rangeEnd, 10) || 0));
+      const lo = Math.min(start, end);
+      const hi = Math.max(start, end);
+      const manualExcluded = parseExcludedSet(state.excludeNumbersText);
+
+      // 이미 뽑힌 번호 집합 (중복 제외 시 부재중 포함 제외 — 부재자가 다시 뽑히면 안 됨)
+      const drawnSet = new Set(state.winners.map(w => w.number));
+
+      const eligibleAll = [];
+      const remaining = [];
+      let excludedInRange = 0;
+
+      for (let n = lo; n <= hi; n++) {
+        if (manualExcluded.has(n)) {
+          excludedInRange++;
+          continue;
+        }
+        eligibleAll.push(n);
+        if (!state.excludeWinner || !drawnSet.has(n)) {
+          remaining.push(n);
+        }
+      }
+
+      return {
+        lo,
+        hi,
+        total: eligibleAll.length,
+        excludedInRange,
+        drawnCount: eligibleAll.length - remaining.length,
+        remaining
+      };
     }
 
     function getActivePrize() {
       return state.prizes.find(p => p.id === state.activePrizeId) || null;
     }
 
-    // 초기화 및 전체 렌더링
+    function getRevealOrderIndices() {
+      return state.revealOrder === "rtl" ? [2, 1, 0] : [0, 1, 2];
+    }
+
+    // 3자리 드럼 HTML 생성 (각 릴에 0~9 + 0 총 11셀)
+    function buildDigitStripHtml() {
+      let html = "";
+      for (let i = 0; i <= 10; i++) {
+        html += `<div class="digit-cell">${i % 10}</div>`;
+      }
+      return html;
+    }
+
+    function renderDrumStage(digits = [0, 0, 0], mode = "idle", statusText = "READY · Space 키로 추첨 시작") {
+      const stage = document.getElementById("displayStage");
+      stage.classList.remove("rolling", "winner");
+      if (mode === "rolling") stage.classList.add("rolling");
+      if (mode === "winner") stage.classList.add("winner");
+
+      const tileClass = mode === "idle" ? "idle-tile" : mode === "winner" ? "locked" : "spinning";
+      const stripHtml = buildDigitStripHtml();
+
+      stage.innerHTML = `
+        <div class="stage-status-pill" id="stageStatusPill">${escapeHtml(statusText)}</div>
+        <div class="drum-row ${mode === "winner" ? "winner-pulse" : ""}" id="drumRow">
+          ${[0, 1, 2].map(i => `
+            <div class="digit-column">
+              <div class="digit-tile ${tileClass}" id="digitTile_${i}">
+                <div class="digit-window">
+                  <div class="digit-strip" id="digitStrip_${i}" style="transform: translateY(-${digits[i] * 1.25}em);">
+                    ${stripHtml}
+                  </div>
+                </div>
+              </div>
+              <div class="digit-label">${DIGIT_LABELS[i]}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function setDrumStripPosition(index, pos) {
+      const el = document.getElementById(`digitStrip_${index}`);
+      if (!el) return;
+      const wrapped = ((pos % 10) + 10) % 10;
+      el.style.transform = `translateY(-${wrapped * 1.25}em)`;
+    }
+
+    // 초기화 & 전체 렌더링
     function initApp() {
       document.documentElement.setAttribute("data-theme", state.theme);
       document.getElementById("themeSelect").value = state.theme;
-      document.getElementById("participantInput").value = state.rawParticipantsText;
+      document.getElementById("rangeStartInput").value = state.rangeStart;
+      document.getElementById("rangeEndInput").value = state.rangeEnd;
+      document.getElementById("excludeNumbersInput").value = state.excludeNumbersText;
       document.getElementById("eventTitleInput").value = state.eventTitle;
       document.getElementById("eventSubtitleInput").value = state.eventSubtitle;
-      document.getElementById("durationSelect").value = String(state.drawDuration);
+      document.getElementById("revealOrderSelect").value = state.revealOrder;
+      document.getElementById("speedSelect").value = state.speed;
       document.getElementById("excludeWinnerCheck").checked = state.excludeWinner;
-      document.getElementById("maskNameCheck").checked = state.maskName;
       document.getElementById("confettiCheck").checked = state.confettiEnabled;
 
       renderAll();
@@ -1647,16 +1783,17 @@
       renderStats();
       renderHistoryFilter();
       renderHistory();
-      renderDrawCount();
+      renderDrawControls();
       if (currentDisplayMode === "idle") {
-        renderIdleStage();
+        renderDrumStage([0, 0, 0], "idle", "READY · Space 키 또는 추첨 시작 버튼");
+        document.getElementById("winnerActionBar").innerHTML = "";
       }
     }
 
     function renderHeader() {
       document.getElementById("headerTitle").textContent = state.eventTitle || "LUCKY DRAW";
       document.getElementById("headerSubtitle").textContent = state.eventSubtitle || "";
-      document.title = `${state.eventTitle || "LUCKY DRAW"} — 추첨기`;
+      document.title = `${state.eventTitle || "LUCKY DRAW"} — 3자리 번호 추첨기`;
 
       const soundBtn = document.getElementById("soundToggleBtn");
       soundBtn.textContent = state.soundEnabled ? "🔊 사운드 ON" : "🔇 음소거";
@@ -1664,14 +1801,17 @@
     }
 
     function renderStats() {
-      const pool = parseParticipants(state.rawParticipantsText);
+      const pool = getNumberPoolStats();
       const confirmedWinners = state.winners.filter(w => w.status !== "absent").length;
-      document.getElementById("topRemaining").textContent = pool.length.toLocaleString();
+      document.getElementById("topRemaining").textContent = pool.remaining.length.toLocaleString();
       document.getElementById("topWinners").textContent = confirmedWinners.toLocaleString();
-      document.getElementById("poolSummary").textContent = `${pool.length.toLocaleString()}명 대기`;
+      document.getElementById("rangePreviewBadge").textContent = `${pad3(pool.lo)} ~ ${pad3(pool.hi)}`;
+      document.getElementById("excludedManualBadge").textContent = `${pool.excludedInRange}개 제외`;
+      document.getElementById("statTotalPool").textContent = pool.total.toLocaleString();
+      document.getElementById("statDrawnPool").textContent = pool.drawnCount.toLocaleString();
+      document.getElementById("statRemainPool").textContent = pool.remaining.length.toLocaleString();
       document.getElementById("historyCountBadge").textContent = `확정 ${confirmedWinners}명`;
       document.getElementById("prizeTotalCount").textContent = `${state.prizes.length}개 등록`;
-      document.getElementById("restoreBackupBtn").disabled = !state.backupParticipantsText;
     }
 
     function renderPrizes() {
@@ -1679,7 +1819,6 @@
       const listEl = document.getElementById("prizeList");
       const active = getActivePrize();
 
-      // 무대 상단 빠른 선택 칩
       const freeChip = `
         <button class="prize-chip ${!active ? "active" : ""}" onclick="selectPrize(null)">
           자유 추첨
@@ -1693,7 +1832,6 @@
       `).join("");
       strip.innerHTML = prizeChips + freeChip;
 
-      // 무대 중앙 경품 타이틀
       const stageTier = document.getElementById("stageTier");
       const stageName = document.getElementById("stagePrizeName");
       const stageMeta = document.getElementById("stagePrizeMeta");
@@ -1707,10 +1845,9 @@
       } else {
         stageTier.textContent = "FREE DRAW";
         stageName.textContent = "자유 추첨 모드";
-        stageMeta.textContent = "경품 수량 제한 없이 자유롭게 추첨합니다";
+        stageMeta.textContent = "경품 수량 제한 없이 자유롭게 번호를 추첨합니다";
       }
 
-      // 관리 탭 경품 목록
       if (state.prizes.length === 0) {
         listEl.innerHTML = `<div class="empty-state">등록된 경품이 없습니다.<br>위에서 경품을 추가하거나 자유 추첨을 이용하세요.</div>`;
       } else {
@@ -1731,27 +1868,19 @@
       }
     }
 
-    function renderDrawCount() {
+    function renderDrawControls() {
       const active = getActivePrize();
       const maxAllowed = active && active.remaining > 0 ? Math.min(20, active.remaining) : 20;
       if (state.drawCount > maxAllowed) state.drawCount = Math.max(1, maxAllowed);
       if (state.drawCount < 1) state.drawCount = 1;
+
       document.getElementById("drawCountLabel").textContent = `${state.drawCount}명 추첨`;
       document.getElementById("decCountBtn").disabled = isDrawing || state.drawCount <= 1;
       document.getElementById("incCountBtn").disabled = isDrawing || state.drawCount >= maxAllowed;
-    }
 
-    function renderIdleStage() {
-      const stage = document.getElementById("displayStage");
-      stage.classList.remove("rolling", "winner");
-      stage.innerHTML = `
-        <div class="idle-state">
-          <div class="idle-title">READY</div>
-          <div class="idle-sub"><span class="kbd">Space</span> 키 또는 아래 버튼을 눌러 추첨을 시작하세요</div>
-        </div>
-        <div class="roll-progress-bar" id="rollProgressBar"></div>
-      `;
-      document.getElementById("winnerActionBar").innerHTML = "";
+      document.getElementById("modeAutoBtn").classList.toggle("active", state.revealMode === "auto");
+      document.getElementById("modeManualBtn").classList.toggle("active", state.revealMode === "manual");
+      document.getElementById("revealModeSwitch").style.opacity = state.drawCount === 1 ? "1" : "0.45";
     }
 
     function renderHistoryFilter() {
@@ -1773,7 +1902,7 @@
         : state.winners.filter(w => w.prizeLabel === filterVal);
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">아직 당첨 내역이 없습니다.</div>`;
+        listEl.innerHTML = `<div class="empty-state">아직 당첨된 번호가 없습니다.</div>`;
         return;
       }
 
@@ -1782,8 +1911,7 @@
           <div class="h-left">
             <div class="h-top">
               <span class="h-order">#${w.order}</span>
-              <span class="h-name">${escapeHtml(formatDisplayName(w.name))}</span>
-              ${w.sub ? `<span class="h-sub">${escapeHtml(formatDisplaySub(w.sub))}</span>` : ""}
+              <span class="h-num">${pad3(w.number)}</span>
             </div>
             <div class="h-meta">
               <span>${escapeHtml(w.prizeLabel)}</span>
@@ -1796,13 +1924,13 @@
               ? `<button class="mini-btn" onclick="markWinnerAbsent('${w.id}')" title="부재중 처리하고 경품 수량 복구">부재중</button>`
               : `<button class="mini-btn" onclick="restoreWinnerStatus('${w.id}')" title="당첨 확정으로 복원">복원</button>`
             }
-            <button class="icon-sm del" onclick="removeWinner('${w.id}')" title="기록 삭제 및 명단 복구">✕</button>
+            <button class="icon-sm del" onclick="removeWinner('${w.id}')" title="기록 삭제 및 번호 복구">✕</button>
           </div>
         </div>
       `).join("");
     }
 
-    // 탭 전환
+    // UI 조작 핸들러
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
@@ -1812,7 +1940,6 @@
       });
     }
 
-    // 테마 & 무대 모드 & 사운드
     function setTheme(theme) {
       state.theme = theme;
       document.documentElement.setAttribute("data-theme", theme);
@@ -1843,133 +1970,44 @@
       }
     }
 
-    // 참가자 입력 / 도구
-    function handleParticipantInput() {
-      const val = document.getElementById("participantInput").value;
-      state.rawParticipantsText = val;
+    function setRevealMode(mode) {
+      if (isDrawing) return;
+      state.revealMode = mode;
+      saveState();
+      renderDrawControls();
+      showToast(mode === "manual"
+        ? "MC 수동 모드: Space 키를 누를 때마다 한 자리씩 멈춥니다."
+        : "자동 순차 모드: 한 자리씩 자동으로 올라가며 확정됩니다.");
+    }
+
+    function applyNumberSettings() {
+      const startVal = parseInt(document.getElementById("rangeStartInput").value, 10);
+      const endVal = parseInt(document.getElementById("rangeEndInput").value, 10);
+      if (!isNaN(startVal)) state.rangeStart = Math.max(0, Math.min(999, startVal));
+      if (!isNaN(endVal)) state.rangeEnd = Math.max(0, Math.min(999, endVal));
+      state.excludeNumbersText = document.getElementById("excludeNumbersInput").value;
+      saveState();
+      renderStats();
+    }
+
+    function applyQuickRange(start, end) {
+      state.rangeStart = start;
+      state.rangeEnd = end;
+      document.getElementById("rangeStartInput").value = start;
+      document.getElementById("rangeEndInput").value = end;
+      saveState();
+      renderStats();
+      showToast(`추첨 범위를 ${pad3(start)} ~ ${pad3(end)}로 설정했습니다.`);
+    }
+
+    function resetDrawnNumbersOnly() {
       if (state.winners.length === 0) {
-        state.backupParticipantsText = val;
-      }
-      saveState();
-      renderStats();
-    }
-
-    function loadSampleParticipants() {
-      const samples = [
-        "김민준, 플랫폼개발팀", "이서연, 프로덕트디자인팀", "박도윤, 그로스마케팅팀",
-        "최하윤, 데이터사이언스팀", "정시우, AI리서치팀", "강지우, 브랜드전략팀",
-        "조예준, 클라우드인프라팀", "윤서현, 경영지원팀", "장주원, 모바일앱팀",
-        "임하은, 피플앤컬처팀", "한지호, 보안엔지니어링팀", "오수아, 글로벌사업팀",
-        "서준서, 프론트엔드팀", "신지아, 백엔드코어팀", "권유준, 고객경험팀",
-        "황채원, 재무회계팀", "안건우, QA자동화팀", "송다은, 파트너십팀",
-        "전현우, 콘텐츠기획팀", "홍소율, DevOps팀"
-      ].join("\n");
-      state.rawParticipantsText = samples;
-      state.backupParticipantsText = samples;
-      document.getElementById("participantInput").value = samples;
-      saveState();
-      renderStats();
-      showToast("샘플 명단 20명을 불러왔습니다.");
-    }
-
-    function toggleRangeGenerator(force) {
-      const box = document.getElementById("rangeBox");
-      const next = typeof force === "boolean" ? force : !box.classList.contains("open");
-      box.classList.toggle("open", next);
-    }
-
-    function generateNumberRange() {
-      const prefix = document.getElementById("rangePrefix").value;
-      const start = parseInt(document.getElementById("rangeStart").value, 10);
-      const end = parseInt(document.getElementById("rangeEnd").value, 10);
-      if (isNaN(start) || isNaN(end) || end < start) {
-        showToast("시작 번호는 끝 번호보다 작거나 같아야 합니다.", "danger");
+        showToast("이미 모든 번호가 추첨 가능한 상태입니다.");
         return;
       }
-      if (end - start > 5000) {
-        showToast("최대 5,000개까지 한 번에 생성할 수 있습니다.", "danger");
-        return;
-      }
-      const padLen = String(end).length;
-      const lines = [];
-      for (let i = start; i <= end; i++) {
-        lines.push(`${prefix}${String(i).padStart(padLen, "0")}`);
-      }
-      const text = lines.join("\n");
-      state.rawParticipantsText = text;
-      state.backupParticipantsText = text;
-      document.getElementById("participantInput").value = text;
-      toggleRangeGenerator(false);
-      saveState();
-      renderStats();
-      showToast(`${lines.length.toLocaleString()}개의 참가 번호를 생성했습니다.`);
+      resetHistory();
     }
 
-    function importParticipantFile(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const text = String(e.target?.result || "").replace(/^\uFEFF/, "").trim();
-        if (!text) {
-          showToast("파일 내용이 비어 있습니다.", "danger");
-          return;
-        }
-        state.rawParticipantsText = text;
-        state.backupParticipantsText = text;
-        document.getElementById("participantInput").value = text;
-        saveState();
-        renderStats();
-        const count = parseParticipants(text).length;
-        showToast(`${file.name}에서 ${count.toLocaleString()}명을 불러왔습니다.`);
-      };
-      reader.readAsText(file, "UTF-8");
-      event.target.value = "";
-    }
-
-    function deduplicateParticipants() {
-      const list = parseParticipants(state.rawParticipantsText);
-      const seen = new Set();
-      const unique = [];
-      for (const item of list) {
-        const key = item.raw.toLowerCase();
-        if (!seen.has(key)) {
-          seen.add(key);
-          unique.push(item.raw);
-        }
-      }
-      const removed = list.length - unique.length;
-      if (removed === 0) {
-        showToast("중복된 항목이 없습니다.");
-        return;
-      }
-      state.rawParticipantsText = unique.join("\n");
-      document.getElementById("participantInput").value = state.rawParticipantsText;
-      saveState();
-      renderStats();
-      showToast(`중복된 ${removed}건을 정리했습니다.`);
-    }
-
-    function restoreBackupParticipants() {
-      if (!state.backupParticipantsText) return;
-      state.rawParticipantsText = state.backupParticipantsText;
-      document.getElementById("participantInput").value = state.rawParticipantsText;
-      saveState();
-      renderStats();
-      showToast("원본 명단을 복원했습니다.");
-    }
-
-    function clearParticipants() {
-      if (!state.rawParticipantsText.trim()) return;
-      if (!confirm("현재 입력된 참가자 명단을 모두 비우시겠습니까?")) return;
-      state.rawParticipantsText = "";
-      document.getElementById("participantInput").value = "";
-      saveState();
-      renderStats();
-      showToast("참가자 명단을 비웠습니다.");
-    }
-
-    // 경품 관리
     function addPrize() {
       const tier = document.getElementById("newPrizeTier").value.trim();
       const name = document.getElementById("newPrizeName").value.trim();
@@ -1987,7 +2025,7 @@
       saveState();
       renderPrizes();
       renderStats();
-      renderDrawCount();
+      renderDrawControls();
       showToast(`'${name}' 경품이 추가되었습니다.`, "gold");
     }
 
@@ -2000,18 +2038,17 @@
       }
       saveState();
       renderPrizes();
-      renderDrawCount();
+      renderDrawControls();
     }
 
     function changePrizeQty(id, delta) {
       const prize = state.prizes.find(p => p.id === id);
       if (!prize) return;
-      const nextRem = Math.max(0, prize.remaining + delta);
-      prize.remaining = nextRem;
+      prize.remaining = Math.max(0, prize.remaining + delta);
       if (prize.remaining > prize.total) prize.total = prize.remaining;
       saveState();
       renderPrizes();
-      renderDrawCount();
+      renderDrawControls();
     }
 
     function deletePrize(id) {
@@ -2022,41 +2059,44 @@
       saveState();
       renderPrizes();
       renderStats();
-      renderDrawCount();
+      renderDrawControls();
     }
 
-    // 추첨 인원 수 조절
     function adjustDrawCount(delta) {
       if (isDrawing) return;
       const active = getActivePrize();
       const maxAllowed = active && active.remaining > 0 ? Math.min(20, active.remaining) : 20;
       state.drawCount = Math.min(maxAllowed, Math.max(1, state.drawCount + delta));
       saveState();
-      renderDrawCount();
+      renderDrawControls();
     }
 
-    // 핵심 추첨 로직
-    function handlePrimaryDrawBtn() {
-      if (isDrawing) {
-        // 롤링 중 다시 누르면 즉시 결과 확정
-        skipRequested = true;
+    // =========================================
+    // 핵심 추첨 엔진 (3자리 한 자리씩 올라가는 릴)
+    // =========================================
+    function handlePrimaryAction() {
+      if (!isDrawing) {
+        startDraw();
         return;
       }
-      startDraw();
+      // 1명 3자리 드럼 추첨 진행 중일 때 Space/버튼 누르면 다음 자리를 즉시 멈춤
+      if (drumSession) {
+        triggerNextDigitStop();
+        return;
+      }
+      // 다중 추첨 진행 중일 때 즉시 완료
+      if (multiSession) {
+        multiSession.skip = true;
+      }
     }
 
     function startDraw(overrideCount = null) {
       if (isDrawing) return;
 
-      const participants = parseParticipants(state.rawParticipantsText);
-      if (participants.length === 0) {
-        showToast("추첨할 참가자 명단이 비어 있습니다. 명단을 먼저 입력해 주세요!", "danger");
+      const poolStats = getNumberPoolStats();
+      if (poolStats.remaining.length === 0) {
+        showToast("추첨 가능한 남은 번호가 없습니다! 번호 범위를 늘리거나 초기화해 주세요.", "danger");
         return;
-      }
-
-      // 첫 추첨 전 백업이 비어있다면 자동 스냅샷 저장
-      if (!state.backupParticipantsText && state.rawParticipantsText.trim()) {
-        state.backupParticipantsText = state.rawParticipantsText;
       }
 
       const activePrize = getActivePrize();
@@ -2066,119 +2106,300 @@
       }
 
       let count = overrideCount || state.drawCount;
-      if (activePrize) {
-        count = Math.min(count, activePrize.remaining);
+      if (activePrize) count = Math.min(count, activePrize.remaining);
+      if (state.excludeWinner && count > poolStats.remaining.length) {
+        count = poolStats.remaining.length;
+        showToast(`남은 번호가 ${count}개여서 ${count}명만 추첨합니다.`);
       }
-      if (state.excludeWinner && count > participants.length) {
-        count = participants.length;
-        showToast(`남은 참가자가 ${participants.length}명이어서 ${count}명만 추첨합니다.`);
+
+      // CSPRNG로 공정하게 최종 번호 선추출
+      const poolCopy = poolStats.remaining.slice();
+      const pickedNumbers = [];
+      for (let i = 0; i < count; i++) {
+        if (state.excludeWinner) {
+          const idx = secureRandomInt(poolCopy.length);
+          pickedNumbers.push(poolCopy.splice(idx, 1)[0]);
+        } else {
+          pickedNumbers.push(poolStats.remaining[secureRandomInt(poolStats.remaining.length)]);
+        }
       }
 
       isDrawing = true;
-      skipRequested = false;
       currentDisplayMode = "rolling";
-
-      const drawBtn = document.getElementById("drawBtn");
-      drawBtn.textContent = "⚡ 즉시 결과 보기";
-      drawBtn.classList.add("skip-mode");
-      renderDrawCount();
       document.getElementById("winnerActionBar").innerHTML = "";
+      renderDrawControls();
 
+      if (count === 1) {
+        startSingle3DigitDrum(pickedNumbers[0], activePrize);
+      } else {
+        startMultiNumberDraw(pickedNumbers, activePrize);
+      }
+    }
+
+    function startSingle3DigitDrum(targetNumber, activePrize) {
+      const targetStr = pad3(targetNumber);
+      const targetDigits = [Number(targetStr[0]), Number(targetStr[1]), Number(targetStr[2])];
+      const order = getRevealOrderIndices();
+
+      // 속도 프리셋 (각 자리가 멈추기 시작하는 간격 및 감속 시간)
+      const speedPresets = {
+        fast:     { autoIntervals: [450, 1150, 1900], stopDur: 550, finalStopDur: 800, spinSpeed: 22 },
+        normal:   { autoIntervals: [750, 1950, 3250], stopDur: 750, finalStopDur: 1150, spinSpeed: 18 },
+        dramatic: { autoIntervals: [1100, 2900, 4800], stopDur: 950, finalStopDur: 1550, spinSpeed: 16 }
+      };
+      const cfg = speedPresets[state.speed] || speedPresets.normal;
+
+      // 초기 릴 위치 (살짝씩 다르게 시작)
+      const startPositions = [secureRandomInt(10), secureRandomInt(10), secureRandomInt(10)];
+      renderDrumStage(startPositions, "rolling", "");
+
+      drumSession = {
+        targetNumber,
+        targetDigits,
+        activePrize,
+        order,
+        nextStepToStop: 0, // 0, 1, 2
+        lockedCount: 0,
+        manual: state.revealMode === "manual",
+        cfg,
+        lastFrameTime: performance.now(),
+        autoTimers: [],
+        rafId: null,
+        reels: [0, 1, 2].map(i => ({
+          pos: startPositions[i],
+          lastInt: startPositions[i],
+          speed: cfg.spinSpeed + i * 1.6,
+          status: "spinning", // "spinning" | "stopping" | "locked"
+          stopStartPos: 0,
+          stopTravel: 0,
+          stopStartTime: 0,
+          stopDuration: 0
+        }))
+      };
+
+      updateDrumButtonAndStatus();
+
+      // 자동 순차 모드라면 타이머 예약
+      if (!drumSession.manual) {
+        cfg.autoIntervals.forEach((delay, stepIdx) => {
+          const timerId = setTimeout(() => {
+            if (drumSession && drumSession.nextStepToStop === stepIdx) {
+              triggerNextDigitStop();
+            }
+          }, delay);
+          drumSession.autoTimers.push(timerId);
+        });
+      }
+
+      function animateDrums(now) {
+        if (!drumSession) return;
+        const dt = Math.min(0.05, (now - drumSession.lastFrameTime) / 1000);
+        drumSession.lastFrameTime = now;
+
+        let allLocked = true;
+
+        for (let i = 0; i < 3; i++) {
+          const r = drumSession.reels[i];
+          if (r.status === "spinning") {
+            allLocked = false;
+            r.pos = (r.pos + r.speed * dt) % 10;
+            const curInt = Math.floor(r.pos);
+            if (curInt !== r.lastInt) {
+              r.lastInt = curInt;
+              playReelTick(drumSession.lockedCount * 0.6);
+            }
+            setDrumStripPosition(i, r.pos);
+          } else if (r.status === "stopping") {
+            allLocked = false;
+            const t = Math.min(1, (now - r.stopStartTime) / r.stopDuration);
+            // 부드럽게 올라가며 감속 (cubic ease-out)
+            const eased = 1 - Math.pow(1 - t, 3);
+            const absolutePos = r.stopStartPos + r.stopTravel * eased;
+            r.pos = absolutePos % 10;
+
+            const curInt = Math.floor(absolutePos);
+            if (curInt !== r.lastInt) {
+              r.lastInt = curInt;
+              playReelTick(drumSession.lockedCount * 0.8 + t * 0.5);
+            }
+            setDrumStripPosition(i, r.pos);
+
+            if (t >= 1) {
+              lockReelNow(i);
+            }
+          }
+        }
+
+        if (allLocked) {
+          completeSingle3DigitDraw();
+        } else if (drumSession) {
+          drumSession.rafId = requestAnimationFrame(animateDrums);
+        }
+      }
+
+      drumSession.rafId = requestAnimationFrame(animateDrums);
+    }
+
+    function triggerNextDigitStop() {
+      if (!drumSession) return;
+
+      // 이미 3자리 모두 감속 단계에 진입한 상태에서 다시 누르면 즉시 전부 확정
+      if (drumSession.nextStepToStop >= 3) {
+        for (const reelIdx of drumSession.order) {
+          if (drumSession.reels[reelIdx].status !== "locked") {
+            lockReelNow(reelIdx);
+          }
+        }
+        completeSingle3DigitDraw();
+        return;
+      }
+
+      const stepIdx = drumSession.nextStepToStop;
+      const reelIdx = drumSession.order[stepIdx];
+      const reel = drumSession.reels[reelIdx];
+      drumSession.nextStepToStop++;
+
+      if (reel.status !== "spinning") return;
+
+      const targetDigit = drumSession.targetDigits[reelIdx];
+      const isFinal = stepIdx === 2;
+
+      const currentMod = ((reel.pos % 10) + 10) % 10;
+      let delta = (targetDigit - currentMod + 10) % 10;
+      if (delta < 3) delta += 10; // 위로 올라가며 충분히 감속할 여유 칸 확보
+      if (isFinal) delta += 10;   // 마지막 자리는 한 바퀴 더 올라가며 긴장감 극대화
+
+      reel.status = "stopping";
+      reel.stopStartPos = currentMod;
+      reel.lastInt = Math.floor(currentMod);
+      reel.stopTravel = delta;
+      reel.stopStartTime = performance.now();
+      reel.stopDuration = isFinal ? drumSession.cfg.finalStopDur : drumSession.cfg.stopDur;
+
+      updateDrumButtonAndStatus();
+    }
+
+    function lockReelNow(reelIdx) {
+      if (!drumSession) return;
+      const reel = drumSession.reels[reelIdx];
+      if (reel.status === "locked") return;
+
+      const targetDigit = drumSession.targetDigits[reelIdx];
+      reel.status = "locked";
+      reel.pos = targetDigit;
+      setDrumStripPosition(reelIdx, targetDigit);
+
+      const tile = document.getElementById(`digitTile_${reelIdx}`);
+      if (tile) {
+        tile.classList.remove("spinning");
+        tile.classList.add("locked");
+      }
+
+      const stepNumber = drumSession.lockedCount;
+      drumSession.lockedCount++;
+
+      // 마지막 자리가 아닐 때는 자리 확정 딩! 사운드
+      if (drumSession.lockedCount < 3) {
+        playDigitLockSound(stepNumber);
+      }
+
+      updateDrumButtonAndStatus();
+    }
+
+    function updateDrumButtonAndStatus() {
+      if (!drumSession) return;
+      const drawBtn = document.getElementById("drawBtn");
+      const statusEl = document.getElementById("stageStatusPill");
+      const stepIdx = drumSession.nextStepToStop;
+
+      if (stepIdx < 3) {
+        const nextLabel = DIGIT_LABELS[drumSession.order[stepIdx]];
+        drawBtn.classList.add("lock-mode");
+        if (drumSession.manual) {
+          drawBtn.textContent = stepIdx === 2 ? `🎯 ${nextLabel} 확정!` : `🛑 ${nextLabel} 멈추기`;
+          if (statusEl) statusEl.textContent = `Space 또는 버튼을 눌러 [${nextLabel}] 확정`;
+        } else {
+          drawBtn.textContent = `⚡ ${nextLabel} 바로 멈추기`;
+          if (statusEl) statusEl.textContent = `[${nextLabel}] 추첨 중...`;
+        }
+      } else {
+        drawBtn.classList.add("lock-mode");
+        drawBtn.textContent = "⚡ 결과 즉시 확정";
+        const lastLabel = DIGIT_LABELS[drumSession.order[2]];
+        if (statusEl) statusEl.textContent = `마지막 [${lastLabel}] 확정 중...`;
+      }
+    }
+
+    function completeSingle3DigitDraw() {
+      if (!drumSession) return;
+      const { targetNumber, activePrize } = drumSession;
+      drumSession.autoTimers.forEach(clearTimeout);
+      if (drumSession.rafId) cancelAnimationFrame(drumSession.rafId);
+      drumSession = null;
+
+      commitDrawResults([targetNumber], activePrize);
+    }
+
+    // 다중 동시 추첨 (2~20명)
+    function startMultiNumberDraw(pickedNumbers, activePrize) {
       const stage = document.getElementById("displayStage");
       stage.classList.remove("winner");
       stage.classList.add("rolling");
 
-      // 화면 틀 준비
-      if (count === 1) {
-        stage.innerHTML = `
-          <div class="reel-container">
-            <div class="reel-ghost" id="reelPrev"></div>
-            <div class="reel-center">
-              <div class="reel-main-name" id="reelMain">...</div>
-              <div class="reel-main-sub" id="reelSub"></div>
-            </div>
-            <div class="reel-ghost" id="reelNext"></div>
-          </div>
-          <div class="roll-progress-bar" id="rollProgressBar"></div>
-        `;
-      } else {
-        const cards = Array.from({ length: count }, (_, i) => `
-          <div class="multi-card rolling-card" id="mCard_${i}">
-            <div class="multi-card-name" id="mName_${i}">...</div>
-            <div class="multi-card-sub" id="mSub_${i}"></div>
-          </div>
-        `).join("");
-        stage.innerHTML = `
-          <div class="multi-grid">${cards}</div>
-          <div class="roll-progress-bar" id="rollProgressBar"></div>
-        `;
-      }
+      const cardsHtml = pickedNumbers.map((_, i) => `
+        <div class="multi-card rolling-card" id="mCard_${i}">
+          <div class="multi-card-num" id="mNum_${i}">000</div>
+        </div>
+      `).join("");
 
-      const duration = state.drawDuration;
+      stage.innerHTML = `
+        <div class="stage-status-pill" id="stageStatusPill">${pickedNumbers.length}명 동시 추첨 중...</div>
+        <div class="multi-grid">${cardsHtml}</div>
+      `;
+
+      const drawBtn = document.getElementById("drawBtn");
+      drawBtn.textContent = "⚡ 즉시 결과 보기";
+      drawBtn.classList.add("lock-mode");
+
+      const pool = getNumberPoolStats().remaining;
+      const duration = state.speed === "fast" ? 1500 : state.speed === "dramatic" ? 3600 : 2400;
       const startTime = performance.now();
 
+      multiSession = { skip: false, timerId: null };
+
       function tick() {
+        if (!multiSession) return;
         const elapsed = performance.now() - startTime;
         const progress = Math.min(1, elapsed / duration);
-        const bar = document.getElementById("rollProgressBar");
-        if (bar) bar.style.width = `${progress * 100}%`;
 
-        if (count === 1) {
-          const idx = secureRandomInt(participants.length);
-          const prevItem = participants[(idx - 1 + participants.length) % participants.length];
-          const currItem = participants[idx];
-          const nextItem = participants[(idx + 1) % participants.length];
-
-          const prevEl = document.getElementById("reelPrev");
-          const mainEl = document.getElementById("reelMain");
-          const subEl = document.getElementById("reelSub");
-          const nextEl = document.getElementById("reelNext");
-
-          if (prevEl) prevEl.textContent = formatDisplayName(prevItem.name);
-          if (mainEl) mainEl.textContent = formatDisplayName(currItem.name);
-          if (subEl) subEl.textContent = formatDisplaySub(currItem.sub) || "\u00A0";
-          if (nextEl) nextEl.textContent = formatDisplayName(nextItem.name);
-        } else {
-          for (let i = 0; i < count; i++) {
-            const p = participants[secureRandomInt(participants.length)];
-            const nameEl = document.getElementById(`mName_${i}`);
-            const subEl = document.getElementById(`mSub_${i}`);
-            if (nameEl) nameEl.textContent = formatDisplayName(p.name);
-            if (subEl) subEl.textContent = formatDisplaySub(p.sub) || "\u00A0";
-          }
+        // 순차적으로 앞자리부터 고정되는 느낌 연출
+        for (let i = 0; i < pickedNumbers.length; i++) {
+          const targetStr = pad3(pickedNumbers[i]);
+          const randStr = pad3(pool[secureRandomInt(pool.length)] ?? secureRandomInt(1000));
+          const d0 = progress > 0.45 ? targetStr[0] : randStr[0];
+          const d1 = progress > 0.72 ? targetStr[1] : randStr[1];
+          const d2 = randStr[2];
+          const el = document.getElementById(`mNum_${i}`);
+          if (el) el.textContent = `${d0}${d1}${d2}`;
         }
 
-        playTickSound(progress);
+        playReelTick(progress);
 
-        if (!skipRequested && progress < 1) {
-          // 초반 빠르게, 후반으로 갈수록 극적인 감속
-          const delay = 42 + Math.pow(progress, 2.7) * 290;
-          rollTimer = setTimeout(tick, delay);
+        if (!multiSession.skip && progress < 1) {
+          const delay = 45 + Math.pow(progress, 2.3) * 200;
+          multiSession.timerId = setTimeout(tick, delay);
         } else {
-          finishDraw(participants, count, activePrize);
+          clearTimeout(multiSession.timerId);
+          multiSession = null;
+          commitDrawResults(pickedNumbers, activePrize);
         }
       }
 
       tick();
     }
 
-    function finishDraw(participants, count, activePrize) {
-      clearTimeout(rollTimer);
-
-      // Fisher-Yates 기반 CSPRNG 비복원 추출 (중복 제외 설정 시)
-      const poolCopy = participants.slice();
-      const picked = [];
-
-      for (let i = 0; i < count; i++) {
-        if (state.excludeWinner) {
-          const idx = secureRandomInt(poolCopy.length);
-          picked.push(poolCopy.splice(idx, 1)[0]);
-        } else {
-          const idx = secureRandomInt(participants.length);
-          picked.push(participants[idx]);
-        }
-      }
-
+    // 추첨 결과 저장 및 축하 연출
+    function commitDrawResults(pickedNumbers, activePrize) {
       const prizeLabel = activePrize
         ? `${activePrize.tier ? activePrize.tier + " · " : ""}${activePrize.name}`
         : "자유 추첨";
@@ -2186,13 +2407,11 @@
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
 
       const newRecords = [];
-      for (const person of picked) {
+      for (const num of pickedNumbers) {
         const record = {
           id: uid(),
           order: state.winners.length + 1,
-          raw: person.raw,
-          name: person.name,
-          sub: person.sub,
+          number: num,
           prizeId: activePrize?.id || null,
           prizeLabel,
           timeStr,
@@ -2202,39 +2421,29 @@
         newRecords.push(record);
       }
 
-      // 경품 남은 수량 차감
       if (activePrize) {
-        activePrize.remaining = Math.max(0, activePrize.remaining - picked.length);
-      }
-
-      // 당첨자 자동 제외 반영
-      if (state.excludeWinner) {
-        state.rawParticipantsText = poolCopy.map(p => p.raw).join("\n");
-        document.getElementById("participantInput").value = state.rawParticipantsText;
+        activePrize.remaining = Math.max(0, activePrize.remaining - pickedNumbers.length);
       }
 
       lastBatchWinnerIds = newRecords.map(r => r.id);
       currentDisplayMode = "winner";
       isDrawing = false;
 
-      // UI 복구
       const drawBtn = document.getElementById("drawBtn");
       drawBtn.textContent = "🎲 추첨 시작";
-      drawBtn.classList.remove("skip-mode");
+      drawBtn.classList.remove("lock-mode");
 
-      // 결과 화면 렌더링
       renderWinnerStage(newRecords);
       saveState();
       renderPrizes();
       renderStats();
       renderHistoryFilter();
       renderHistory();
-      renderDrawCount();
+      renderDrawControls();
 
-      // 사운드 & 폭죽
       playFanfareSound();
       if (state.confettiEnabled) {
-        launchConfetti(count > 1 ? 190 : 150);
+        launchConfetti(pickedNumbers.length > 1 ? 190 : 150);
       }
     }
 
@@ -2246,35 +2455,38 @@
       if (records.length === 1) {
         const w = records[0];
         const isAbsent = w.status === "absent";
-        stage.innerHTML = `
-          <div class="single-winner-wrap" style="${isAbsent ? "opacity:0.45;" : ""}">
-            <div class="winner-eyebrow">${isAbsent ? "ABSENT · 부재중 처리됨" : "✨ CONGRATULATIONS ✨"}</div>
-            <div class="single-winner-name" style="${isAbsent ? "text-decoration:line-through;" : ""}">${escapeHtml(formatDisplayName(w.name))}</div>
-            ${w.sub ? `<div class="single-winner-sub">${escapeHtml(formatDisplaySub(w.sub))}</div>` : ""}
-          </div>
-          <div class="roll-progress-bar" id="rollProgressBar" style="width:100%;"></div>
-        `;
+        const s = pad3(w.number);
+        const digits = [Number(s[0]), Number(s[1]), Number(s[2])];
+        renderDrumStage(
+          digits,
+          "winner",
+          isAbsent ? `ABSENT · ${s}번 부재중 처리됨` : `✨ CONGRATULATIONS · 당첨 번호 ${s} ✨`
+        );
+        if (isAbsent) {
+          for (let i = 0; i < 3; i++) {
+            document.getElementById(`digitTile_${i}`)?.classList.add("absent-tile");
+          }
+        }
       } else {
         const cards = records.map((w, idx) => {
           const isAbsent = w.status === "absent";
           return `
-            <div class="multi-card ${isAbsent ? "absent-card" : "won-card"}" style="animation-delay:${idx * 70}ms;">
-              <div class="multi-card-name" style="${isAbsent ? "text-decoration:line-through;" : ""}">${escapeHtml(formatDisplayName(w.name))}</div>
-              <div class="multi-card-sub">${escapeHtml(formatDisplaySub(w.sub)) || "&nbsp;"}</div>
+            <div class="multi-card ${isAbsent ? "absent-card" : "won-card"}" style="animation-delay:${idx * 65}ms;">
+              <div class="multi-card-num" style="${isAbsent ? "text-decoration:line-through;" : ""}">${pad3(w.number)}</div>
               ${!isAbsent
                 ? `<button class="multi-card-absent-btn" onclick="markAbsentAndReroll('${w.id}', false)">부재중 처리</button>`
-                : `<span style="font-size:0.74rem; color:var(--danger); font-weight:700;">부재중</span>`
+                : `<div style="margin-top:8px; font-size:0.75rem; color:var(--danger); font-weight:700;">부재중</div>`
               }
             </div>
           `;
         }).join("");
+
         stage.innerHTML = `
+          <div class="stage-status-pill">✨ CONGRATULATIONS · ${records.length}명 당첨 확정 ✨</div>
           <div class="multi-grid">${cards}</div>
-          <div class="roll-progress-bar" id="rollProgressBar" style="width:100%;"></div>
         `;
       }
 
-      // 당첨 직후 빠른 액션 바
       const bar = document.getElementById("winnerActionBar");
       if (records.length === 1 && records[0].status !== "absent") {
         bar.innerHTML = `
@@ -2284,10 +2496,9 @@
           <button class="btn btn-soft" onclick="prepareNextDraw()">다음 추첨 대기</button>
         `;
       } else {
-        const hasAbsent = records.some(r => r.status === "absent");
         const absentCount = records.filter(r => r.status === "absent").length;
         bar.innerHTML = `
-          ${hasAbsent ? `<button class="btn btn-danger-soft" onclick="startDraw(${absentCount})">🎲 부재 인원 ${absentCount}명 보충 추첨</button>` : ""}
+          ${absentCount > 0 ? `<button class="btn btn-danger-soft" onclick="startDraw(${absentCount})">🎲 부재 ${absentCount}명 보충 추첨</button>` : ""}
           <button class="btn btn-soft" onclick="prepareNextDraw()">다음 추첨 대기</button>
         `;
       }
@@ -2296,7 +2507,6 @@
     function prepareNextDraw() {
       currentDisplayMode = "idle";
       lastBatchWinnerIds = [];
-      // 현재 경품이 소진됐다면 남아있는 다음 경품 자동 선택 제안
       const active = getActivePrize();
       if (active && active.remaining <= 0) {
         const nextPrize = state.prizes.find(p => p.remaining > 0);
@@ -2305,13 +2515,14 @@
           showToast(`다음 경품 '${nextPrize.name}'으로 자동 전환되었습니다.`, "gold");
           saveState();
           renderPrizes();
-          renderDrawCount();
+          renderDrawControls();
         }
       }
-      renderIdleStage();
+      renderDrumStage([0, 0, 0], "idle", "READY · Space 키 또는 추첨 시작 버튼");
+      document.getElementById("winnerActionBar").innerHTML = "";
     }
 
-    // 부재중 처리 & 재추첨
+    // 부재중 처리 / 복원 / 삭제
     function markWinnerAbsent(winnerId) {
       const w = state.winners.find(item => item.id === winnerId);
       if (!w || w.status === "absent") return;
@@ -2324,14 +2535,12 @@
       renderPrizes();
       renderStats();
       renderHistory();
-      renderDrawCount();
+      renderDrawControls();
       if (lastBatchWinnerIds.includes(winnerId)) {
-        const batch = lastBatchWinnerIds
-          .map(id => state.winners.find(x => x.id === id))
-          .filter(Boolean);
+        const batch = lastBatchWinnerIds.map(id => state.winners.find(x => x.id === id)).filter(Boolean);
         if (batch.length) renderWinnerStage(batch);
       }
-      showToast(`${formatDisplayName(w.name)}님을 부재중 처리하고 경품 수량을 복구했습니다.`);
+      showToast(`${pad3(w.number)}번을 부재중 처리하고 경품 수량을 복구했습니다.`);
     }
 
     function markAbsentAndReroll(winnerId, immediateReroll) {
@@ -2353,8 +2562,8 @@
       renderPrizes();
       renderStats();
       renderHistory();
-      renderDrawCount();
-      showToast(`${formatDisplayName(w.name)}님의 당첨 상태를 복원했습니다.`);
+      renderDrawControls();
+      showToast(`${pad3(w.number)}번의 당첨 상태를 복원했습니다.`);
     }
 
     function removeWinner(winnerId) {
@@ -2362,18 +2571,9 @@
       if (idx === -1) return;
       const [removed] = state.winners.splice(idx, 1);
 
-      // 경품 수량 복구 (부재중이 아니었다면)
       if (removed.status !== "absent" && removed.prizeId) {
         const prize = state.prizes.find(p => p.id === removed.prizeId);
         if (prize) prize.remaining = Math.min(prize.total, prize.remaining + 1);
-      }
-
-      // 자동 제외 옵션이 켜져 있으면 참가자 명단으로 되돌리기
-      if (state.excludeWinner && removed.raw) {
-        const currentLines = state.rawParticipantsText ? state.rawParticipantsText.split(/\r?\n/).filter(Boolean) : [];
-        currentLines.push(removed.raw);
-        state.rawParticipantsText = currentLines.join("\n");
-        document.getElementById("participantInput").value = state.rawParticipantsText;
       }
 
       saveState();
@@ -2381,22 +2581,22 @@
       renderStats();
       renderHistoryFilter();
       renderHistory();
-      renderDrawCount();
-      showToast(`${formatDisplayName(removed.name)}님의 기록을 삭제하고 명단에 복구했습니다.`);
+      renderDrawControls();
+      showToast(`${pad3(removed.number)}번 기록을 삭제하고 추첨 풀에 복구했습니다.`);
     }
 
-    // 복사 & CSV 내보내기
+    // 복사 & CSV
     function copyWinners() {
       const confirmed = state.winners.filter(w => w.status !== "absent").slice().reverse();
       if (confirmed.length === 0) {
-        showToast("복사할 확정 당첨자가 없습니다.", "danger");
+        showToast("복사할 확정 당첨 번호가 없습니다.", "danger");
         return;
       }
       const lines = confirmed.map((w, i) =>
-        `${i + 1}. ${w.name}${w.sub ? ` (${w.sub})` : ""} — ${w.prizeLabel} [${w.timeStr}]`
+        `${i + 1}. ${pad3(w.number)}번 — ${w.prizeLabel} [${w.timeStr}]`
       ).join("\n");
       navigator.clipboard.writeText(lines).then(() => {
-        showToast(`확정 당첨자 ${confirmed.length}명 내역을 클립보드에 복사했습니다.`, "gold");
+        showToast(`확정 당첨 번호 ${confirmed.length}건을 복사했습니다.`, "gold");
       }).catch(() => {
         showToast("클립보드 복사에 실패했습니다.", "danger");
       });
@@ -2407,17 +2607,13 @@
         showToast("내보낼 당첨 내역이 없습니다.", "danger");
         return;
       }
-      const rows = [
-        ["순번", "상태", "경품", "당첨자", "소속/보조정보", "추첨시각"]
-      ];
-      const ordered = state.winners.slice().reverse();
-      ordered.forEach((w, i) => {
+      const rows = [["순번", "상태", "경품", "당첨번호", "추첨시각"]];
+      state.winners.slice().reverse().forEach((w, i) => {
         rows.push([
           String(i + 1),
           w.status === "absent" ? "부재중" : "확정",
           w.prizeLabel,
-          w.name,
-          w.sub || "",
+          pad3(w.number),
           w.timeStr
         ]);
       });
@@ -2429,9 +2625,8 @@
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const dateTag = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `luckydraw_winners_${dateTag}.csv`;
+      a.download = `luckydraw_numbers_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2439,19 +2634,15 @@
       showToast("엑셀 호환 CSV 파일을 다운로드했습니다.", "gold");
     }
 
-    function resetHistory(restorePool) {
-      if (!confirm("모든 당첨 내역을 초기화하고 경품 수량 및 원본 명단을 복구하시겠습니까?")) return;
+    function resetHistory() {
+      if (!confirm("모든 당첨 번호를 초기화하고 경품 수량과 번호 풀을 복구하시겠습니까?")) return;
       state.winners = [];
       state.prizes.forEach(p => { p.remaining = p.total; });
-      if (restorePool && state.backupParticipantsText) {
-        state.rawParticipantsText = state.backupParticipantsText;
-        document.getElementById("participantInput").value = state.rawParticipantsText;
-      }
       currentDisplayMode = "idle";
       lastBatchWinnerIds = [];
       saveState();
       renderAll();
-      showToast("당첨 내역과 경품 수량을 초기화했습니다.");
+      showToast("당첨 내역과 번호 풀을 초기화했습니다.");
     }
 
     // 설정 변경
@@ -2463,22 +2654,16 @@
     }
 
     function updateSettings() {
-      state.drawDuration = parseInt(document.getElementById("durationSelect").value, 10) || 3200;
+      state.revealOrder = document.getElementById("revealOrderSelect").value;
+      state.speed = document.getElementById("speedSelect").value;
       state.excludeWinner = document.getElementById("excludeWinnerCheck").checked;
-      state.maskName = document.getElementById("maskNameCheck").checked;
       state.confettiEnabled = document.getElementById("confettiCheck").checked;
       saveState();
-      renderHistory();
-      if (currentDisplayMode === "winner" && lastBatchWinnerIds.length) {
-        const batch = lastBatchWinnerIds
-          .map(id => state.winners.find(x => x.id === id))
-          .filter(Boolean);
-        if (batch.length) renderWinnerStage(batch);
-      }
+      renderStats();
     }
 
     function factoryReset() {
-      if (!confirm("경품, 명단, 당첨 기록 및 모든 설정을 초기 상태로 되돌리시겠습니까?")) return;
+      if (!confirm("번호 범위, 경품, 당첨 기록 및 모든 설정을 초기 상태로 되돌리시겠습니까?")) return;
       localStorage.removeItem(STORAGE_KEY);
       state = structuredClone(DEFAULT_STATE);
       currentDisplayMode = "idle";
@@ -2487,7 +2672,7 @@
       showToast("모든 데이터가 초기 상태로 복원되었습니다.");
     }
 
-    // 토스트 알림
+    // 토스트
     function showToast(message, type = "info") {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
@@ -2502,14 +2687,14 @@
       }, 2800);
     }
 
-    // 키보드 단축키 (입력 필드 포커스 시 무시)
+    // 키보드 단축키
     window.addEventListener("keydown", (e) => {
       const tag = document.activeElement?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
 
       if (e.code === "Space") {
         e.preventDefault();
-        handlePrimaryDrawBtn();
+        handlePrimaryAction();
       } else if (e.key === "s" || e.key === "S") {
         e.preventDefault();
         toggleStageMode();
@@ -2522,7 +2707,7 @@
       }
     });
 
-    // 업그레이드된 3D 리본 폭죽 캔버스
+    // 3D 리본 폭죽 캔버스
     const canvas = document.getElementById("confettiCanvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
@@ -2537,7 +2722,6 @@
 
     function launchConfetti(count = 150) {
       const colors = ["#38bdf8", "#facc15", "#f472b6", "#34d399", "#a78bfa", "#fb923c", "#ffffff"];
-      // 좌/중/우 3지점에서 화려하게 발사
       const origins = [
         { x: canvas.width * 0.25, y: canvas.height * 0.6 },
         { x: canvas.width * 0.5, y: canvas.height * 0.45 },
